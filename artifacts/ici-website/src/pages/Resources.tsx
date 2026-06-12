@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
 };
 
 const STAGGER = {
@@ -55,6 +55,10 @@ export default function Resources() {
       <Helmet>
         <title>Resources | ICI — Conflict Management Tools & Worksheets</title>
         <meta name="description" content="Access ICI educational conflict management tools and de-escalation resources. For informational purposes only." />
+        <meta property="og:title" content="Resources | ICI — Conflict Management Tools & Worksheets" />
+        <meta property="og:description" content="Access ICI educational conflict management tools and de-escalation resources. For informational purposes only." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://ici.com/resources" />
       </Helmet>
 
       {/* Header */}

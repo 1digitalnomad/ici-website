@@ -26,7 +26,7 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
 };
 
 const formSchema = z.object({
@@ -61,6 +61,10 @@ export default function Contact() {
       <Helmet>
         <title>Contact ICI | Strategic Consultation & Procurement Intake</title>
         <meta name="description" content="Submit a strategic consultation inquiry to Institutional Conflict Intelligence. B2B procurement channel for ombuds and conflict advisory services." />
+        <meta property="og:title" content="Contact ICI | Strategic Consultation & Procurement Intake" />
+        <meta property="og:description" content="Submit a strategic consultation inquiry to Institutional Conflict Intelligence. B2B procurement channel for ombuds and conflict advisory services." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://ici.com/contact" />
       </Helmet>
 
       {/* Header */}

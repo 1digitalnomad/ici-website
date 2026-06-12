@@ -6,7 +6,7 @@ import { Link } from "wouter";
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
 };
 
 const STAGGER = {
@@ -20,6 +20,10 @@ export default function Home() {
       <Helmet>
         <title>Institutional Conflict Intelligence | Ombuds Program Design & Conflict Advisory</title>
         <meta name="description" content="ICI designs, launches, and improves ombuds programs and informal conflict management systems for universities, agencies, and mission-driven organizations." />
+        <meta property="og:title" content="Institutional Conflict Intelligence | Ombuds Program Design & Conflict Advisory" />
+        <meta property="og:description" content="ICI designs, launches, and improves ombuds programs and informal conflict management systems for universities, agencies, and mission-driven organizations." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://ici.com/" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -33,7 +37,20 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative bg-[#1A1A1E] text-white pt-32 pb-24 overflow-hidden border-b-[6px] border-[#6E2733]">
-        <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center pointer-events-none mix-blend-overlay" />
+        {/* Geometric brand pattern — no stock photography */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="opacity-[0.04]">
+            <defs>
+              <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#C8CCD1" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+          </svg>
+          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] border border-[#6E2733]/20 rounded-full translate-x-1/3 translate-y-1/3" />
+          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] border border-[#6E2733]/15 rounded-full translate-x-1/3 translate-y-1/3" />
+          <div className="absolute top-1/2 left-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-[#6B717A]/20 to-transparent -translate-x-1/2" />
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div 
             initial="hidden"

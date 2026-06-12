@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
 };
 
 const STAGGER = {
@@ -45,6 +45,10 @@ export default function Services() {
       <Helmet>
         <title>Services | ICI — Ombuds Program Development & Conflict Systems</title>
         <meta name="description" content="Explore ICI six core service tracks: Ombuds Program Development, Conflict Systems Assessment, Leadership Advisory, Training, and more." />
+        <meta property="og:title" content="Services | ICI — Ombuds Program Development & Conflict Systems" />
+        <meta property="og:description" content="Explore ICI six core service tracks: Ombuds Program Development, Conflict Systems Assessment, Leadership Advisory, Training, and more." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://ici.com/services" />
       </Helmet>
 
       {/* Header */}
