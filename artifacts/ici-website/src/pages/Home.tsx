@@ -137,43 +137,93 @@ export default function Home() {
       </section>
 
       {/* Signature Methodology */}
-      <section className="py-24 bg-white border-t border-[#C5CCE0]">
+      <section className="py-24 bg-[#EEF2FA] border-t border-[#C5CCE0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={FADE_UP}
-            className="mb-20"
+            className="mb-16 text-center"
           >
             <h2 className="text-3xl md:text-4xl font-serif text-[#043F8C] mb-4">Signature Methodology</h2>
-            <div className="w-16 h-[3px] bg-[#A60F2B]"></div>
+            <div className="w-16 h-[3px] bg-[#A60F2B] mx-auto"></div>
           </motion.div>
 
-          <motion.div 
+          {/* Desktop flow — cards + chevron connectors */}
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={STAGGER}
-            className="grid grid-cols-1 md:grid-cols-4 gap-0 relative"
+            className="hidden md:flex items-stretch gap-0"
           >
             {[
               { phase: "01", title: "Governance Foundation", desc: "Custom charter blueprints, operational terms of use, and non-notice rules." },
               { phase: "02", title: "Experiential Calibration", desc: "Running live, temporary visitor coaching pilots to test categories and build trust." },
               { phase: "03", title: "Low-Footprint Tracking", desc: "Implementing zero-trace categorical mapping to insulate the organization from discovery." },
               { phase: "04", title: "Strategic Health Reporting", desc: "Transforming informal inputs into macro pattern updates for leadership." }
-            ].map((step, i) => (
-              <motion.div
-                key={i}
-                variants={FADE_UP}
-                className="relative pl-6 md:pr-10 pb-10 md:pb-0 border-l-2 border-[#EEF2FA] md:border-l-0 md:border-t-2 md:pt-8 md:pl-0"
-              >
-                <span className="font-mono text-4xl font-bold text-[#EEF2FA] select-none leading-none block mb-4">
-                  {step.phase}
-                </span>
-                <h3 className="text-base font-semibold text-[#043F8C] mb-2 tracking-wide uppercase">{step.title}</h3>
-                <p className="text-sm text-[#4A6090] leading-relaxed">{step.desc}</p>
-              </motion.div>
+            ].map((step, i, arr) => (
+              <div key={i} className="flex items-stretch flex-1 min-w-0">
+                {/* Card */}
+                <motion.div
+                  variants={FADE_UP}
+                  className="flex-1 bg-white shadow-md border-t-4 border-[#043F8C] px-6 pt-6 pb-8 flex flex-col min-w-0"
+                >
+                  <span className="font-mono text-5xl font-bold text-[#EEF2FA] select-none leading-none block mb-5">
+                    {step.phase}
+                  </span>
+                  <h3 className="text-sm font-semibold text-[#043F8C] mb-3 tracking-widest uppercase">{step.title}</h3>
+                  <p className="text-sm text-[#4A6090] leading-relaxed">{step.desc}</p>
+                </motion.div>
+
+                {/* Chevron connector — rendered between cards only */}
+                {i < arr.length - 1 && (
+                  <div className="flex-shrink-0 flex items-center" style={{ width: 28 }}>
+                    <svg viewBox="0 0 28 80" width="28" height="80" preserveAspectRatio="none">
+                      <polygon points="0,0 20,40 0,80 28,80 28,0" fill="white" />
+                      <polygon points="0,0 20,40 0,80" fill="#C5CCE0" />
+                      <polygon points="2,0 22,40 2,80 28,80 28,0" fill="white" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            ))}
+          </motion.div>
+
+          {/* Mobile flow — vertical with down-arrows */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={STAGGER}
+            className="flex md:hidden flex-col gap-0"
+          >
+            {[
+              { phase: "01", title: "Governance Foundation", desc: "Custom charter blueprints, operational terms of use, and non-notice rules." },
+              { phase: "02", title: "Experiential Calibration", desc: "Running live, temporary visitor coaching pilots to test categories and build trust." },
+              { phase: "03", title: "Low-Footprint Tracking", desc: "Implementing zero-trace categorical mapping to insulate the organization from discovery." },
+              { phase: "04", title: "Strategic Health Reporting", desc: "Transforming informal inputs into macro pattern updates for leadership." }
+            ].map((step, i, arr) => (
+              <div key={i}>
+                <motion.div
+                  variants={FADE_UP}
+                  className="bg-white shadow-md border-l-4 border-[#043F8C] px-6 pt-5 pb-6"
+                >
+                  <span className="font-mono text-4xl font-bold text-[#EEF2FA] select-none leading-none block mb-4">
+                    {step.phase}
+                  </span>
+                  <h3 className="text-sm font-semibold text-[#043F8C] mb-2 tracking-widest uppercase">{step.title}</h3>
+                  <p className="text-sm text-[#4A6090] leading-relaxed">{step.desc}</p>
+                </motion.div>
+                {i < arr.length - 1 && (
+                  <div className="flex justify-center py-0">
+                    <svg viewBox="0 0 80 28" width="80" height="28" preserveAspectRatio="none">
+                      <polygon points="0,0 80,0 80,2 40,22 0,2" fill="#C5CCE0" />
+                    </svg>
+                  </div>
+                )}
+              </div>
             ))}
           </motion.div>
         </div>
