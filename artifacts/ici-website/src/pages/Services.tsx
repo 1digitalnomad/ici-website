@@ -52,11 +52,11 @@ export default function Services() {
       </Helmet>
 
       {/* Header */}
-      <section className="bg-[#1A1A1E] text-white pt-24 pb-16 border-b-[6px] border-[#6E2733]">
+      <section className="bg-[#043F8C] text-white pt-24 pb-16 border-b-[6px] border-[#A60F2B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={FADE_UP} className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-serif mb-6">Service Offerings</h1>
-            <p className="text-xl text-[#C8CCD1] font-light">
+            <p className="text-xl text-[#C5CCE0] font-light">
               Strategic architecture for complex institutional conflict environments.
             </p>
           </motion.div>
@@ -80,14 +80,14 @@ export default function Services() {
                 className="group relative"
                 data-testid={`article-service-${index}`}
               >
-                <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-[#C8CCD1] group-hover:border-[#6E2733] transition-colors duration-300"></div>
+                <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-[#C5CCE0] group-hover:border-[#A60F2B] transition-colors duration-300"></div>
                 <div className="pt-8 pl-8 pr-4">
-                  <h2 className="text-2xl font-serif text-[#1A1A1E] mb-4">{service.title}</h2>
-                  <p className="text-[#6B717A] leading-relaxed">
+                  <h2 className="text-2xl font-serif text-[#043F8C] mb-4">{service.title}</h2>
+                  <p className="text-[#4A6090] leading-relaxed">
                     {service.description}
                   </p>
                 </div>
-                <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-[#C8CCD1] group-hover:border-[#6E2733] transition-colors duration-300"></div>
+                <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-[#C5CCE0] group-hover:border-[#A60F2B] transition-colors duration-300"></div>
               </motion.article>
             ))}
           </motion.div>

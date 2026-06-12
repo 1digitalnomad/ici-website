@@ -62,11 +62,11 @@ export default function Resources() {
       </Helmet>
 
       {/* Header */}
-      <section className="bg-[#1A1A1E] text-white pt-24 pb-16 border-b-[6px] border-[#6E2733]">
+      <section className="bg-[#043F8C] text-white pt-24 pb-16 border-b-[6px] border-[#A60F2B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={FADE_UP} className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-serif mb-6">Resource Hub</h1>
-            <p className="text-xl text-[#C8CCD1] font-light">
+            <p className="text-xl text-[#C5CCE0] font-light">
               Educational frameworks and macro systems methodology tools.
             </p>
           </motion.div>
@@ -74,9 +74,9 @@ export default function Resources() {
       </section>
 
       {/* Page Disclaimer */}
-      <section className="bg-[#F1F0ED] border-b border-[#C8CCD1] py-12">
+      <section className="bg-[#EEF2FA] border-b border-[#C5CCE0] py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border-l-4 border-[#6B717A] p-6 text-sm text-[#1A1A1E]" data-testid="text-page-disclaimer">
+          <div className="bg-white border-l-4 border-[#4A6090] p-6 text-sm text-[#043F8C]" data-testid="text-page-disclaimer">
             <strong>Disclaimer of Advice & Implied Relationship.</strong> By downloading or using ICI sample resources, you acknowledge that the materials are educational and illustrative only. They do not constitute legal advice, HR advice, psychological counseling, crisis services, formal complaint intake, or an ombuds visitor engagement. Use of the materials does not create a client relationship, privileged relationship, or duty to act. Do not submit names, specific grievances, protected records, or emergency information through public website forms. For urgent safety issues, contact emergency services or the appropriate formal channel.
           </div>
         </div>
@@ -96,22 +96,22 @@ export default function Resources() {
               <motion.div 
                 key={index} 
                 variants={FADE_UP} 
-                className="bg-[#F1F0ED] flex flex-col justify-between p-8 border border-[#C8CCD1]"
+                className="bg-[#EEF2FA] flex flex-col justify-between p-8 border border-[#C5CCE0]"
                 data-testid={`card-resource-${index}`}
               >
                 <div>
-                  <h3 className="text-xl font-serif text-[#1A1A1E] mb-4">{resource.title}</h3>
-                  <p className="text-[#6B717A] mb-8">{resource.description}</p>
+                  <h3 className="text-xl font-serif text-[#043F8C] mb-4">{resource.title}</h3>
+                  <p className="text-[#4A6090] mb-8">{resource.description}</p>
                 </div>
                 <div>
                   {activeResource === index ? (
-                    <p className="text-sm font-medium text-[#6E2733]" data-testid={`text-resource-status-${index}`}>
+                    <p className="text-sm font-medium text-[#A60F2B]" data-testid={`text-resource-status-${index}`}>
                       This resource will be available soon. Check back shortly.
                     </p>
                   ) : (
                     <Button 
                       onClick={() => handleDownloadClick(index)}
-                      className="w-full bg-[#1A1A1E] hover:bg-[#2c2c31] text-white rounded-none"
+                      className="w-full bg-[#043F8C] hover:bg-[#033478] text-white rounded-none"
                       data-testid={`button-download-${index}`}
                     >
                       Download Tool
@@ -126,12 +126,12 @@ export default function Resources() {
 
       {/* Terms of Use Modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="sm:max-w-[600px] rounded-none border-[#1A1A1E] p-0" data-testid="dialog-terms">
-          <div className="bg-[#1A1A1E] text-white px-6 py-4">
+        <DialogContent className="sm:max-w-[600px] rounded-none border-[#043F8C] p-0" data-testid="dialog-terms">
+          <div className="bg-[#043F8C] text-white px-6 py-4">
             <DialogTitle className="text-xl font-serif">Terms of Use</DialogTitle>
           </div>
           <div className="p-6">
-            <DialogDescription className="text-base text-[#1A1A1E] leading-relaxed mb-6">
+            <DialogDescription className="text-base text-[#043F8C] leading-relaxed mb-6">
               <strong>Disclaimer of Advice & Implied Relationship.</strong> By downloading or interacting with ICI sample organizational tools, you acknowledge that these resources are provided strictly for educational and illustrative purposes to demonstrate macro systems methodology. Interaction with these templates does not constitute formal legal advice, psychological counseling, or the establishment of a professional-client or ombuds-visitor relationship with ICI. These resources are not a substitute for formal internal dispute resolution channels or professional legal counsel.
             </DialogDescription>
             <div className="flex items-start space-x-3 mb-6">
@@ -139,21 +139,21 @@ export default function Resources() {
                 id="terms" 
                 checked={termsAccepted} 
                 onCheckedChange={(checked) => setTermsAccepted(checked as boolean)}
-                className="mt-1 border-[#1A1A1E] text-[#6E2733]"
+                className="mt-1 border-[#043F8C] text-[#A60F2B]"
                 data-testid="checkbox-terms"
               />
-              <label htmlFor="terms" className="text-sm font-medium text-[#1A1A1E] cursor-pointer">
+              <label htmlFor="terms" className="text-sm font-medium text-[#043F8C] cursor-pointer">
                 I acknowledge and accept these terms.
               </label>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setModalOpen(false)} className="rounded-none border-[#C8CCD1] text-[#1A1A1E]" data-testid="button-cancel">
+              <Button variant="outline" onClick={() => setModalOpen(false)} className="rounded-none border-[#C5CCE0] text-[#043F8C]" data-testid="button-cancel">
                 Cancel
               </Button>
               <Button 
                 onClick={handleProceed} 
                 disabled={!termsAccepted}
-                className="rounded-none bg-[#6E2733] hover:bg-[#5a1e28] text-white"
+                className="rounded-none bg-[#A60F2B] hover:bg-[#8B0C23] text-white"
                 data-testid="button-proceed"
               >
                 Proceed

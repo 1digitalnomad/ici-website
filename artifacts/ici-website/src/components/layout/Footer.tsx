@@ -3,7 +3,7 @@ import logoPath from "@assets/ICI_Logo_-_Jun_2026_1781230461177.png";
 
 export function Footer() {
   return (
-    <footer className="bg-[#1A1A1E] text-[#C8CCD1] border-t border-[#6B717A]/30 pt-16 pb-8">
+    <footer className="bg-[#043F8C] text-[#C5CCE0] border-t border-[#4A6090]/30 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
           <div className="md:col-span-4">
@@ -19,14 +19,14 @@ export function Footer() {
           </div>
           
           <div className="md:col-span-8">
-            <p className="text-sm leading-relaxed text-[#6B717A] max-w-3xl" data-testid="text-footer-disclaimer">
+            <p className="text-sm leading-relaxed text-[#4A6090] max-w-3xl" data-testid="text-footer-disclaimer">
               Institutional Conflict Intelligence (ICI) is an independent strategic systems architecture and organizational advisory practice. ICI evaluates, designs, and optimizes informal dispute frameworks. ICI does not render formal legal advice, representation, or statutory administrative notice. Downloading informational templates or sending procurement inquiries via this platform does not initiate an ombuds visitor engagement or establish a privileged consultant-client relationship.
             </p>
           </div>
         </div>
         
-        <div className="pt-8 border-t border-[#6B717A]/30 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-[#6B717A]" data-testid="text-footer-copyright">
+        <div className="pt-8 border-t border-[#4A6090]/30 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-[#4A6090]" data-testid="text-footer-copyright">
             © 2026 Institutional Conflict Intelligence. All rights reserved.
           </p>
         </div>

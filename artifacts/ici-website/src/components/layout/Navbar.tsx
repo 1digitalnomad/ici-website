@@ -16,7 +16,7 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-[#1A1A1E] border-b border-[#6B717A]/30">
+    <nav className="sticky top-0 z-50 w-full bg-[#043F8C] border-b border-[#4A6090]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           <div className="flex items-center">
@@ -31,14 +31,14 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
-                  location === link.href ? "text-white" : "text-[#C8CCD1] hover:text-white"
+                  location === link.href ? "text-white" : "text-[#C5CCE0] hover:text-white"
                 }`}
                 data-testid={`link-nav-${link.label.toLowerCase()}`}
               >
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="bg-[#6E2733] hover:bg-[#5a1e28] text-white rounded-none">
+            <Button asChild className="bg-[#A60F2B] hover:bg-[#8B0C23] text-white rounded-none">
               <Link href="/contact" data-testid="link-nav-cta">Schedule Consultation</Link>
             </Button>
           </div>
@@ -46,7 +46,7 @@ export function Navbar() {
           <div className="flex items-center md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-[#C8CCD1] hover:text-white"
+              className="text-[#C5CCE0] hover:text-white"
               data-testid="button-mobile-menu"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -56,14 +56,14 @@ export function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-[#1A1A1E] border-b border-[#6B717A]/30">
+        <div className="md:hidden bg-[#043F8C] border-b border-[#4A6090]/30">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={`block px-3 py-2 text-base font-medium ${
-                  location === link.href ? "text-white" : "text-[#C8CCD1] hover:text-white"
+                  location === link.href ? "text-white" : "text-[#C5CCE0] hover:text-white"
                 }`}
                 onClick={() => setIsOpen(false)}
                 data-testid={`link-mobile-nav-${link.label.toLowerCase()}`}
@@ -72,7 +72,7 @@ export function Navbar() {
               </Link>
             ))}
             <div className="px-3 py-2">
-              <Button asChild className="w-full bg-[#6E2733] hover:bg-[#5a1e28] text-white rounded-none">
+              <Button asChild className="w-full bg-[#A60F2B] hover:bg-[#8B0C23] text-white rounded-none">
                 <Link href="/contact" onClick={() => setIsOpen(false)} data-testid="link-mobile-nav-cta">
                   Schedule Consultation
                 </Link>

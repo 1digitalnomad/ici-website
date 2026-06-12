@@ -68,11 +68,11 @@ export default function Contact() {
       </Helmet>
 
       {/* Header */}
-      <section className="bg-[#1A1A1E] text-white pt-24 pb-16 border-b-[6px] border-[#6E2733]">
+      <section className="bg-[#043F8C] text-white pt-24 pb-16 border-b-[6px] border-[#A60F2B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={FADE_UP} className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-serif mb-6">Strategic Consultation Intake</h1>
-            <p className="text-xl text-[#C8CCD1] font-light">
+            <p className="text-xl text-[#C5CCE0] font-light">
               Initiate a confidential discussion regarding institutional systems design.
             </p>
           </motion.div>
@@ -80,25 +80,25 @@ export default function Contact() {
       </section>
 
       {/* Form Section */}
-      <section className="py-24 bg-[#F1F0ED]">
+      <section className="py-24 bg-[#EEF2FA]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             initial="hidden" 
             animate="visible" 
             variants={FADE_UP}
-            className="bg-white p-8 md:p-12 border border-[#C8CCD1] shadow-sm"
+            className="bg-white p-8 md:p-12 border border-[#C5CCE0] shadow-sm"
           >
             {isSubmitted ? (
               <div className="text-center py-12" data-testid="container-success-message">
-                <CheckCircle2 className="w-16 h-16 text-[#1A1A1E] mx-auto mb-6" />
-                <h2 className="text-2xl font-serif text-[#1A1A1E] mb-4">Your inquiry has been received.</h2>
-                <p className="text-[#6B717A] text-lg">
+                <CheckCircle2 className="w-16 h-16 text-[#043F8C] mx-auto mb-6" />
+                <h2 className="text-2xl font-serif text-[#043F8C] mb-4">Your inquiry has been received.</h2>
+                <p className="text-[#4A6090] text-lg">
                   ICI will review your submission and follow up through appropriate channels. Thank you.
                 </p>
                 <Button 
                   onClick={() => setIsSubmitted(false)} 
                   variant="outline" 
-                  className="mt-8 rounded-none border-[#1A1A1E] text-[#1A1A1E]"
+                  className="mt-8 rounded-none border-[#043F8C] text-[#043F8C]"
                   data-testid="button-reset-form"
                 >
                   Submit Another Inquiry
@@ -114,9 +114,9 @@ export default function Contact() {
                       name="fullName"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#1A1A1E] font-medium">Full Name</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Full Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C8CCD1] focus-visible:ring-[#1A1A1E]" data-testid="input-fullname" {...field} />
+                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-fullname" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -128,9 +128,9 @@ export default function Contact() {
                       name="corporateEntity"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#1A1A1E] font-medium">Corporate Entity / Institution Name</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Corporate Entity / Institution Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C8CCD1] focus-visible:ring-[#1A1A1E]" data-testid="input-entity" {...field} />
+                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-entity" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -142,9 +142,9 @@ export default function Contact() {
                       name="professionalTitle"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#1A1A1E] font-medium">Professional Title</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Professional Title</FormLabel>
                           <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C8CCD1] focus-visible:ring-[#1A1A1E]" data-testid="input-title" {...field} />
+                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-title" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -157,14 +157,14 @@ export default function Contact() {
                         name="sector"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[#1A1A1E] font-medium">Sector</FormLabel>
+                            <FormLabel className="text-[#043F8C] font-medium">Sector</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
-                                <SelectTrigger className="rounded-none border-[#C8CCD1] focus:ring-[#1A1A1E]" data-testid="select-sector">
+                                <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-sector">
                                   <SelectValue placeholder="Select a sector" />
                                 </SelectTrigger>
                               </FormControl>
-                              <SelectContent className="rounded-none border-[#C8CCD1]">
+                              <SelectContent className="rounded-none border-[#C5CCE0]">
                                 <SelectItem value="Colleges & Universities">Colleges & Universities</SelectItem>
                                 <SelectItem value="Government Agencies">Government Agencies</SelectItem>
                                 <SelectItem value="Mission-Driven & NGOs">Mission-Driven & NGOs</SelectItem>
@@ -183,14 +183,14 @@ export default function Contact() {
                         name="serviceTrack"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[#1A1A1E] font-medium">Service Track of Interest</FormLabel>
+                            <FormLabel className="text-[#043F8C] font-medium">Service Track of Interest</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
-                                <SelectTrigger className="rounded-none border-[#C8CCD1] focus:ring-[#1A1A1E]" data-testid="select-service-track">
+                                <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-service-track">
                                   <SelectValue placeholder="Select a track" />
                                 </SelectTrigger>
                               </FormControl>
-                              <SelectContent className="rounded-none border-[#C8CCD1]">
+                              <SelectContent className="rounded-none border-[#C5CCE0]">
                                 <SelectItem value="System Design">System Design</SelectItem>
                                 <SelectItem value="Audit">Audit</SelectItem>
                                 <SelectItem value="Retainer Support">Retainer Support</SelectItem>
@@ -203,14 +203,14 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <div className="border-2 border-[#6E2733] bg-[#F1F0ED] p-4 flex items-start gap-4">
-                    <AlertCircle className="w-6 h-6 text-[#6E2733] shrink-0 mt-0.5" />
-                    <p className="text-sm font-bold text-[#1A1A1E]" data-testid="text-warning-notice">
+                  <div className="border-2 border-[#A60F2B] bg-[#EEF2FA] p-4 flex items-start gap-4">
+                    <AlertCircle className="w-6 h-6 text-[#A60F2B] shrink-0 mt-0.5" />
+                    <p className="text-sm font-bold text-[#043F8C]" data-testid="text-warning-notice">
                       Notice: This is a commercial procurement channel. Do not include personally identifiable employee names, active legal complaints, or specific open grievance details within this intake portal.
                     </p>
                   </div>
 
-                  <Button type="submit" className="w-full h-14 text-base rounded-none bg-[#1A1A1E] hover:bg-[#2c2c31] text-white" data-testid="button-submit-inquiry">
+                  <Button type="submit" className="w-full h-14 text-base rounded-none bg-[#043F8C] hover:bg-[#033478] text-white" data-testid="button-submit-inquiry">
                     Submit Inquiry
                   </Button>
                 </form>
