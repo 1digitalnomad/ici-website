@@ -1,0 +1,94 @@
+import { Layout } from "@/components/layout/Layout";
+import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
+
+const FADE_UP = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+};
+
+const STAGGER = {
+  hidden: { opacity: 0 },
+  visible: { transition: { staggerChildren: 0.1 } }
+};
+
+const SERVICES = [
+  {
+    title: "Ombuds Program Development",
+    description: "Feasibility assessments, programmatic charter drafting, operational blueprints, and live pilot execution. ICI architects ombuds programs from charter to launch—designing governance structures, drafting terms of reference aligned to IOA Standards of Practice, and executing live visitor coaching pilots that build institutional trust before formal rollout."
+  },
+  {
+    title: "Conflict Systems Assessment",
+    description: "Qualitative diagnostics, trust-gap evaluations, and escalation-avoidance options memos. Through structured confidential inquiry, ICI diagnoses where informal resolution infrastructure is missing, overwhelmed, or misaligned—delivering tactical recommendations that reduce unnecessary escalation to formal grievance channels."
+  },
+  {
+    title: "Search & Selection Support",
+    description: "Strategic role mapping, core competency frameworks, and onboarding plans for successor ombuds talent. ICI supports institutional search committees with position architecture, competency alignment, and structured onboarding frameworks that ensure new ombuds practitioners are positioned for credibility and effectiveness from day one."
+  },
+  {
+    title: "Leadership Advisory Support",
+    description: "High-level pattern interpretation, climate briefings, and tactical messaging guidance for senior leadership. ICI translates aggregated, de-identified conflict intelligence into macro organizational health insights—equipping executives and governance bodies with the pattern analysis needed for proactive, trust-preserving decision-making."
+  },
+  {
+    title: "Training & Systemic Dialogue",
+    description: "Conflict competence toolkits, custom scenario-based vignettes, and culture repair blueprints. From facilitated workshops to bespoke simulation scenarios, ICI builds institutional conflict competence at scale—training leadership, staff, and governance bodies to navigate friction earlier, more constructively, and with lasting structural effect."
+  },
+  {
+    title: "Interim & Fractional Support",
+    description: "Part-time ombuds-informed systems coaching, implementation monitoring, and programmatic gap management. For institutions in transition or building toward a permanent ombuds function, ICI provides fractional systems coaching, program monitoring, and gap management to keep informal conflict infrastructure operational and credible."
+  }
+];
+
+export default function Services() {
+  return (
+    <Layout>
+      <Helmet>
+        <title>Services | ICI — Ombuds Program Development & Conflict Systems</title>
+        <meta name="description" content="Explore ICI six core service tracks: Ombuds Program Development, Conflict Systems Assessment, Leadership Advisory, Training, and more." />
+      </Helmet>
+
+      {/* Header */}
+      <section className="bg-[#1A1A1E] text-white pt-24 pb-16 border-b-[6px] border-[#6E2733]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial="hidden" animate="visible" variants={FADE_UP} className="max-w-3xl">
+            <h1 className="text-4xl md:text-5xl font-serif mb-6">Service Offerings</h1>
+            <p className="text-xl text-[#C8CCD1] font-light">
+              Strategic architecture for complex institutional conflict environments.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services List */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={STAGGER}
+            className="grid grid-cols-1 md:grid-cols-2 gap-12"
+          >
+            {SERVICES.map((service, index) => (
+              <motion.article 
+                key={index} 
+                variants={FADE_UP} 
+                className="group relative"
+                data-testid={`article-service-${index}`}
+              >
+                <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-[#C8CCD1] group-hover:border-[#6E2733] transition-colors duration-300"></div>
+                <div className="pt-8 pl-8 pr-4">
+                  <h2 className="text-2xl font-serif text-[#1A1A1E] mb-4">{service.title}</h2>
+                  <p className="text-[#6B717A] leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+                <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-[#C8CCD1] group-hover:border-[#6E2733] transition-colors duration-300"></div>
+              </motion.article>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
