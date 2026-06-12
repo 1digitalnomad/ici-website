@@ -16,7 +16,7 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-[#043F8C] border-b border-[#4A6090]/30">
+    <nav className="sticky top-0 z-50 w-full bg-white border-b border-[#C5CCE0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           <div className="flex items-center">
@@ -31,7 +31,9 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
-                  location === link.href ? "text-white" : "text-[#C5CCE0] hover:text-white"
+                  location === link.href
+                    ? "text-[#043F8C] border-b-2 border-[#A60F2B] pb-0.5"
+                    : "text-[#043F8C] hover:text-[#A60F2B]"
                 }`}
                 data-testid={`link-nav-${link.label.toLowerCase()}`}
               >
@@ -46,7 +48,7 @@ export function Navbar() {
           <div className="flex items-center md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-[#C5CCE0] hover:text-white"
+              className="text-[#043F8C] hover:text-[#A60F2B]"
               data-testid="button-mobile-menu"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -56,14 +58,16 @@ export function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-[#043F8C] border-b border-[#4A6090]/30">
+        <div className="md:hidden bg-white border-b border-[#C5CCE0]">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={`block px-3 py-2 text-base font-medium ${
-                  location === link.href ? "text-white" : "text-[#C5CCE0] hover:text-white"
+                  location === link.href
+                    ? "text-[#043F8C] border-l-2 border-[#A60F2B] pl-2"
+                    : "text-[#043F8C] hover:text-[#A60F2B]"
                 }`}
                 onClick={() => setIsOpen(false)}
                 data-testid={`link-mobile-nav-${link.label.toLowerCase()}`}
