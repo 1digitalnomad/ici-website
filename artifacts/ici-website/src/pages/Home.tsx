@@ -168,9 +168,11 @@ export default function Home() {
                 {/* Card */}
                 <motion.div
                   variants={FADE_UP}
-                  className="flex-1 bg-white shadow-md border-t-4 border-[#043F8C] px-6 pt-6 pb-8 flex flex-col min-w-0"
+                  whileHover={{ y: -6, boxShadow: "0 16px 40px rgba(0,0,0,0.12)" }}
+                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  className="flex-1 bg-white shadow-md border-t-4 border-[#043F8C] hover:border-[#A60F2B] px-6 pt-6 pb-8 flex flex-col min-w-0 cursor-default"
                 >
-                  <span className="font-mono text-5xl font-bold text-[#EEF2FA] select-none leading-none block mb-5">
+                  <span className="font-mono text-5xl font-bold text-[#A60F2B]/20 select-none leading-none block mb-5">
                     {step.phase}
                   </span>
                   <h3 className="text-sm font-semibold text-[#043F8C] mb-3 tracking-widest uppercase">{step.title}</h3>
@@ -182,7 +184,7 @@ export default function Home() {
                   <div className="flex-shrink-0 flex items-center" style={{ width: 28 }}>
                     <svg viewBox="0 0 28 80" width="28" height="80" preserveAspectRatio="none">
                       <polygon points="0,0 20,40 0,80 28,80 28,0" fill="white" />
-                      <polygon points="0,0 20,40 0,80" fill="#C5CCE0" />
+                      <polygon points="0,0 20,40 0,80" fill="#A60F2B" />
                       <polygon points="2,0 22,40 2,80 28,80 28,0" fill="white" />
                     </svg>
                   </div>
@@ -208,9 +210,11 @@ export default function Home() {
               <div key={i}>
                 <motion.div
                   variants={FADE_UP}
-                  className="bg-white shadow-md border-l-4 border-[#043F8C] px-6 pt-5 pb-6"
+                  whileHover={{ x: 4, boxShadow: "0 8px 24px rgba(0,0,0,0.10)" }}
+                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  className="bg-white shadow-md border-l-4 border-[#043F8C] hover:border-[#A60F2B] px-6 pt-5 pb-6 cursor-default"
                 >
-                  <span className="font-mono text-4xl font-bold text-[#EEF2FA] select-none leading-none block mb-4">
+                  <span className="font-mono text-4xl font-bold text-[#A60F2B]/20 select-none leading-none block mb-4">
                     {step.phase}
                   </span>
                   <h3 className="text-sm font-semibold text-[#043F8C] mb-2 tracking-widest uppercase">{step.title}</h3>
@@ -219,7 +223,7 @@ export default function Home() {
                 {i < arr.length - 1 && (
                   <div className="flex justify-center py-0">
                     <svg viewBox="0 0 80 28" width="80" height="28" preserveAspectRatio="none">
-                      <polygon points="0,0 80,0 80,2 40,22 0,2" fill="#C5CCE0" />
+                      <polygon points="0,0 80,0 80,2 40,22 0,2" fill="#A60F2B" />
                     </svg>
                   </div>
                 )}
