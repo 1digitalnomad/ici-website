@@ -89,8 +89,11 @@ export default function Home() {
             variants={FADE_UP}
             className="pl-8 border-l-4 border-[#6E2733]"
           >
-            <p className="text-xl md:text-3xl font-serif text-[#1A1A1E] leading-relaxed">
-              Institutional Conflict Intelligence turns organizational conflict into usable institutional insight. ICI designs, launches, and improves ombuds programs and informal conflict management systems for universities, agencies, mission-driven organizations, event hosts, and advisory partners. We help clients build confidential, accessible, and standards-aligned conflict support structures—complete with practical intake systems, trust-building engagement pathways, ethical data-informed reporting, and leadership-facing pattern and trend analysis. Our goal is not simply to resolve individual disputes, but to help institutions detect friction earlier, respond more credibly, and strengthen trust before conflict becomes crisis.
+            <p className="text-lg md:text-xl font-serif text-[#1A1A1E] leading-relaxed mb-6">
+              Institutional Conflict Intelligence turns organizational conflict into usable institutional insight. ICI designs, launches, and improves ombuds programs and informal conflict management systems for universities, agencies, mission-driven organizations, event hosts, and advisory partners.
+            </p>
+            <p className="text-lg md:text-xl font-serif text-[#1A1A1E] leading-relaxed">
+              We help clients build confidential, accessible, and standards-aligned conflict support structures—complete with practical intake systems, trust-building engagement pathways, ethical data-informed reporting, and leadership-facing pattern and trend analysis. Our goal is not simply to resolve individual disputes, but to help institutions detect friction earlier, respond more credibly, and strengthen trust before conflict becomes crisis.
             </p>
           </motion.div>
         </div>

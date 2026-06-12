@@ -1,0 +1,23 @@
+6. Records, Data Minimization, and Retention
+6.1 Data Minimization and Retention Policy. Consultant prioritizes a "minimal retention" architecture to reduce the collection and storage of identifiable information, particularly regarding Track B [individual conidential user] support. Unless a specific Statement of Work (SOW) mandates otherwise and a formal retention protocol is established, Consultant will refrain from generating formal investigative reports, adjudicatory documentation, or detailed narrative case records.
+
+6.2 Permitted Business Records. Consultant may retain contracts, SOWs, invoices, payment records, deliverables, non-case-specific project management materials, calendar metadata needed for business administration, insurance and tax records, and records necessary to comply with legal, accounting, or professional obligations.
+
+6.3 De-Identified and Aggregated Information. Consultant may use de-identified, aggregated, non-case-specific information to prepare deliverables and internal quality improvements. Consultant will not create, maintain, or disclose PII, except as authorized by an SOW, required by law, or as otherwise provided in this Agreement. Consultant may disclose participant information if a participant authorizes such disclosure; however, participant consent does not create an obligation on the part of Consultant to disclose. Similarly, Client may not release confidential participant information without an applicable legal exception or the express consent of both the participant and Consultant.
+
+6.4 Return or Destruction at Closeout. At project closeout, each Party will return or destroy the other Party’s Confidential Information upon written request, subject to legal holds, public-records obligations, backup systems, insurance requirements, accounting requirements, and ordinary-course retention of business records. Any destruction protocol should be documented in the SOW or a closeout memorandum.
+
+6.5 No Destruction to Avoid Legal Obligations. Nothing in this Agreement authorizes either Party to destroy, conceal, or alter records after receiving a litigation hold, subpoena, public-records request, regulator request, or other legal preservation obligation.
+
+7. Privacy, Data Security, and Technology Tools
+7.1 Data Minimization. Client will not provide Consultant with sensitive personal information unless needed for the SOW and supported by an appropriate data protocol. Consultant’s public website and procurement forms are not intended for complaints, narrative disclosures, personnel details, student records, medical information, whistleblower reports, or emergency information.
+
+7.2 Security Measures. Consultant will use commercially reasonable administrative, technical, and physical safeguards appropriate to the nature of the information received and the size and scope of Consultant’s operations. Additional security measures, if required by Client, must be stated in the SOW or a data-security rider.
+
+7.3 Security Incident Notice. If Consultant becomes aware of unauthorized access to Client Confidential Information in Consultant’s possession, Consultant will notify Client without unreasonable delay, investigate the incident, take reasonable containment steps, and cooperate with Client’s legally required response. Client remains responsible for notifications arising from Client systems, Client data, Client platforms, or Client-provided tools.
+
+7.4 Technology and AI-Assisted Tools. Consultant may use templates, software, scheduling tools, secure document systems, and technology-assisted drafting or analysis tools to support professional services. Consultant will not intentionally enter Client’s sensitive personal information, privileged materials, or participant-identifying narratives into public generative AI tools unless Client expressly authorizes that use in writing and any required data protections are in place.
+
+7.5 Client Platforms. If Client requires Consultant to use Client systems, Client is responsible for system access, security configuration, user permissions, audit logs, retention settings, accessibility, and any notices required for those systems. Client will not seek to obtain Confidential Consultant Information or participant confidential information through mandatory use of Client systems.
+
+On Sun, Jun 7, 2026 at 10:12 PM Raul Duenez <raul@takethefirststepmarketing.com> wrote:
