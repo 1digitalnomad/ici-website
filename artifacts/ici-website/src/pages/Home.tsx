@@ -137,17 +137,17 @@ export default function Home() {
       </section>
 
       {/* Signature Methodology */}
-      <section className="py-24 bg-[#043F8C] text-white">
+      <section className="py-24 bg-white border-t border-[#C5CCE0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={FADE_UP}
-            className="mb-20 text-center"
+            className="mb-20"
           >
-            <h2 className="text-3xl md:text-4xl font-serif mb-4">Signature Methodology</h2>
-            <div className="w-16 h-1 bg-[#A60F2B] mx-auto"></div>
+            <h2 className="text-3xl md:text-4xl font-serif text-[#043F8C] mb-4">Signature Methodology</h2>
+            <div className="w-16 h-[3px] bg-[#A60F2B]"></div>
           </motion.div>
 
           <motion.div 
@@ -155,24 +155,24 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={STAGGER}
-            className="grid grid-cols-1 md:grid-cols-4 gap-8 relative"
+            className="grid grid-cols-1 md:grid-cols-4 gap-0 relative"
           >
-            <div className="hidden md:block absolute top-12 left-0 w-full h-[1px] bg-[#4A6090]/30 z-0"></div>
             {[
-              { phase: "Phase 1", title: "Governance Foundation", desc: "Custom charter blueprints, operational terms of use, and non-notice rules." },
-              { phase: "Phase 2", title: "Experiential Calibration", desc: "Running live, temporary visitor coaching pilots to test categories and build trust." },
-              { phase: "Phase 3", title: "Low-Footprint Tracking", desc: "Implementing zero-trace categorical mapping to insulate the organization from discovery." },
-              { phase: "Phase 4", title: "Strategic Health Reporting", desc: "Transforming informal inputs into macro pattern updates for leadership." }
+              { phase: "01", title: "Governance Foundation", desc: "Custom charter blueprints, operational terms of use, and non-notice rules." },
+              { phase: "02", title: "Experiential Calibration", desc: "Running live, temporary visitor coaching pilots to test categories and build trust." },
+              { phase: "03", title: "Low-Footprint Tracking", desc: "Implementing zero-trace categorical mapping to insulate the organization from discovery." },
+              { phase: "04", title: "Strategic Health Reporting", desc: "Transforming informal inputs into macro pattern updates for leadership." }
             ].map((step, i) => (
-              <motion.div key={i} variants={FADE_UP} className="relative z-10 pt-8 md:pt-0">
-                <div className="w-12 h-12 bg-[#043F8C] border-2 border-[#A60F2B] rounded-full flex items-center justify-center text-[#C5CCE0] font-serif text-xl mb-6 mx-auto md:mx-0">
-                  {i + 1}
-                </div>
-                <div className="text-center md:text-left">
-                  <span className="text-[#A60F2B] font-bold text-sm tracking-wider uppercase block mb-2">{step.phase}</span>
-                  <h3 className="text-lg font-serif text-white mb-3">{step.title}</h3>
-                  <p className="text-[#C5CCE0]/80 text-sm leading-relaxed">{step.desc}</p>
-                </div>
+              <motion.div
+                key={i}
+                variants={FADE_UP}
+                className="relative pl-6 md:pr-10 pb-10 md:pb-0 border-l-2 border-[#EEF2FA] md:border-l-0 md:border-t-2 md:pt-8 md:pl-0"
+              >
+                <span className="font-mono text-4xl font-bold text-[#EEF2FA] select-none leading-none block mb-4">
+                  {step.phase}
+                </span>
+                <h3 className="text-base font-semibold text-[#043F8C] mb-2 tracking-wide uppercase">{step.title}</h3>
+                <p className="text-sm text-[#4A6090] leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </motion.div>
