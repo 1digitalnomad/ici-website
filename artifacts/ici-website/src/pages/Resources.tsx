@@ -12,7 +12,7 @@ const FADE_UP = {
 };
 
 const STAGGER = {
-  hidden: { opacity: 0 },
+  hidden: {},
   visible: { transition: { staggerChildren: 0.1 } }
 };
 
