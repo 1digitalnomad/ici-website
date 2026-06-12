@@ -1,0 +1,58 @@
+[
+  {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567801",
+    "position": 1,
+    "filepath": "src/pages/slides/Slide01Title.tsx",
+    "title": "Institutional Conflict Intelligence",
+    "description": "Title slide introducing ICI and its core practice",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567802",
+    "position": 2,
+    "filepath": "src/pages/slides/Slide02Practice.tsx",
+    "title": "Conflict Architecture",
+    "description": "What ICI does — conflict architecture for institutional settings",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567803",
+    "position": 3,
+    "filepath": "src/pages/slides/Slide03Methodology.tsx",
+    "title": "Four-Phase Methodology",
+    "description": "ICI's four-phase engagement methodology",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567804",
+    "position": 4,
+    "filepath": "src/pages/slides/Slide04ServicesI.tsx",
+    "title": "Service Tracks — I",
+    "description": "Foundational service tracks: ombuds development, conflict assessment, and search support",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567805",
+    "position": 5,
+    "filepath": "src/pages/slides/Slide05ServicesII.tsx",
+    "title": "Service Tracks — II",
+    "description": "Advisory and sustaining service tracks: leadership advisory, training, and fractional support",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567806",
+    "position": 6,
+    "filepath": "src/pages/slides/Slide06Sectors.tsx",
+    "title": "Sectors We Advise",
+    "description": "Five institutional sectors served by ICI",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567807",
+    "position": 7,
+    "filepath": "src/pages/slides/Slide07Contact.tsx",
+    "title": "Work With ICI",
+    "description": "Contact and procurement inquiry information",
+    "speakerNotes": ""
+  }
+]

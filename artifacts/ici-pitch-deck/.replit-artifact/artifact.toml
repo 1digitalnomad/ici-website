@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/ici-pitch-deck/"
+title = "ICI Pitch Deck"
+version = "1.0.0"
+id = "artifacts/ici-pitch-deck"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/ici-pitch-deck/" ]
+localPort = 8081
+
+[services.development]
+run = "pnpm --filter @workspace/ici-pitch-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ici-pitch-deck", "run", "build" ]
+publicDir = "artifacts/ici-pitch-deck/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "8081"
+BASE_PATH = "/ici-pitch-deck/"
