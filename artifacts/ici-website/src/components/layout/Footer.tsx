@@ -37,6 +37,7 @@ export function Footer() {
             <h4 className="text-xs font-semibold tracking-widest uppercase text-white/30 mb-5">Navigate</h4>
             <div className="flex flex-col space-y-3">
               <Link href="/" className="text-sm text-white/60 hover:text-white transition-colors" data-testid="link-footer-home">Home</Link>
+              <Link href="/about" className="text-sm text-white/60 hover:text-white transition-colors" data-testid="link-footer-about">About</Link>
               <Link href="/services" className="text-sm text-white/60 hover:text-white transition-colors" data-testid="link-footer-services">Services</Link>
               <Link href="/resources" className="text-sm text-white/60 hover:text-white transition-colors" data-testid="link-footer-resources">Resources</Link>
               <Link href="/contact" className="text-sm text-white/60 hover:text-white transition-colors" data-testid="link-footer-contact">Contact</Link>
