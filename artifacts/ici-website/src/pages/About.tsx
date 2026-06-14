@@ -53,7 +53,7 @@ export default function About() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={FADE_UP}>
-            <p className="text-[#A60F2B] text-sm font-semibold tracking-widest uppercase mb-4">About ICI</p>
+            <p className="text-[#C5CCE0] text-sm font-semibold tracking-widest uppercase mb-4">About ICI</p>
             <h1 className="text-4xl md:text-5xl font-serif mb-4">The Practitioner<br />Behind the Practice</h1>
             <div className="w-16 h-[3px] bg-[#A60F2B]"></div>
           </motion.div>
