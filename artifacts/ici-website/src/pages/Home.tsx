@@ -37,19 +37,24 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative bg-[#043F8C] text-white pt-32 pb-24 overflow-hidden border-b-[6px] border-[#A60F2B]">
-        {/* Geometric brand pattern — no stock photography */}
+        {/* Radial arc overlay — emanating from top-right corner */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" className="opacity-[0.04]">
-            <defs>
-              <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
-                <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#C5CCE0" strokeWidth="0.5"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
+          <svg
+            className="absolute top-0 right-0 h-full w-auto"
+            viewBox="0 0 900 700"
+            preserveAspectRatio="xMaxYMin meet"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g stroke="#C5CCE0" strokeWidth="1" fill="none">
+              <path d="M 750,0 A 150,150 0 0,1 900,150" opacity="0.18" />
+              <path d="M 600,0 A 300,300 0 0,1 900,300" opacity="0.14" />
+              <path d="M 450,0 A 450,450 0 0,1 900,450" opacity="0.11" />
+              <path d="M 300,0 A 600,600 0 0,1 900,600" opacity="0.08" />
+              <path d="M 150,0 A 750,750 0 0,1 900,750" opacity="0.06" />
+              <path d="M 0,0 A 900,900 0 0,1 900,900" opacity="0.04" />
+            </g>
           </svg>
-          <div className="absolute bottom-0 right-0 w-[600px] h-[600px] border border-[#A60F2B]/20 rounded-full translate-x-1/3 translate-y-1/3" />
-          <div className="absolute bottom-0 right-0 w-[400px] h-[400px] border border-[#A60F2B]/15 rounded-full translate-x-1/3 translate-y-1/3" />
-          <div className="absolute top-1/2 left-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-[#4A6090]/20 to-transparent -translate-x-1/2" />
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div 
