@@ -62,8 +62,25 @@ export default function Resources() {
       </Helmet>
 
       {/* Header */}
-      <section className="relative bg-[#043F8C] text-white pt-24 pb-16 border-b-[6px] border-[#A60F2B] overflow-hidden">
+      <section
+        className="relative text-white pt-24 pb-16 border-b-[6px] border-[#A60F2B] overflow-hidden"
+        style={{ background: 'linear-gradient(135deg, #0B52A8 0%, #043F8C 45%, #021D42 100%)' }}
+      >
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="rg1" cx="78%" cy="18%" r="38%">
+                <stop offset="0%" stopColor="#C5CCE0" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#C5CCE0" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="rg2" cx="12%" cy="85%" r="32%">
+                <stop offset="0%" stopColor="#4A6090" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#4A6090" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#rg1)" />
+            <rect width="100%" height="100%" fill="url(#rg2)" />
+          </svg>
           <svg
             className="absolute top-0 right-0 h-full w-auto"
             viewBox="0 0 900 700"
