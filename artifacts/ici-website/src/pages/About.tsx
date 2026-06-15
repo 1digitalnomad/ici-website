@@ -54,7 +54,7 @@ export default function About() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={FADE_UP}>
             <p className="text-[#C5CCE0] text-sm font-semibold tracking-widest uppercase mb-4">About ICI</p>
-            <h1 className="text-4xl md:text-5xl font-serif mb-4">The Practitioner<br />Behind the Practice</h1>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold tracking-tight mb-4">The Practitioner<br />Behind the Practice</h1>
             <div className="w-16 h-[3px] bg-[#A60F2B]"></div>
           </motion.div>
         </div>
@@ -135,7 +135,7 @@ export default function About() {
             variants={FADE_UP}
             className="mb-14 text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-serif text-[#043F8C] mb-4">Credentials &amp; Background</h2>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-[#043F8C] mb-4">Credentials &amp; Background</h2>
             <div className="w-16 h-[3px] bg-[#A60F2B] mx-auto"></div>
           </motion.div>
 
@@ -172,7 +172,7 @@ export default function About() {
             viewport={{ once: true, margin: "-80px" }}
             variants={STAGGER}
           >
-            <motion.h2 variants={FADE_UP} className="text-3xl md:text-4xl font-serif text-[#043F8C] mb-6">
+            <motion.h2 variants={FADE_UP} className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-[#043F8C] mb-6">
               Ready to explore what ICI can do for your organization?
             </motion.h2>
             <motion.p variants={FADE_UP} className="text-[#4A6090] mb-10 leading-relaxed">

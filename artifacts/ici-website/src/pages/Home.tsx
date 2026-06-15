@@ -58,7 +58,7 @@ export default function Home() {
             variants={STAGGER}
             className="max-w-4xl"
           >
-            <motion.h1 variants={FADE_UP} className="text-5xl md:text-7xl font-serif leading-tight tracking-tight mb-6">
+            <motion.h1 variants={FADE_UP} className="text-5xl md:text-7xl font-serif font-bold leading-tight tracking-tight mb-6">
               We turn organizational friction into usable institutional insight.
             </motion.h1>
             <motion.p variants={FADE_UP} className="text-xl md:text-2xl text-[#C5CCE0] font-light mb-8 max-w-3xl">
@@ -109,7 +109,7 @@ export default function Home() {
             variants={FADE_UP}
             className="mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-serif text-[#043F8C] mb-4">Sectors We Advise</h2>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-[#043F8C] mb-4">Sectors We Advise</h2>
             <div className="w-16 h-1 bg-[#A60F2B]"></div>
           </motion.div>
 
@@ -146,7 +146,7 @@ export default function Home() {
             variants={FADE_UP}
             className="mb-16 text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-serif text-[#043F8C] mb-4">Signature Methodology</h2>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-[#043F8C] mb-4">Signature Methodology</h2>
             <div className="w-16 h-[3px] bg-[#A60F2B] mx-auto"></div>
           </motion.div>
 

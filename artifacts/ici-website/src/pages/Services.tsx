@@ -55,7 +55,7 @@ export default function Services() {
       <section className="bg-[#043F8C] text-white pt-24 pb-16 border-b-[6px] border-[#A60F2B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={FADE_UP} className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-serif mb-6">Service Offerings</h1>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold tracking-tight mb-6">Service Offerings</h1>
             <p className="text-xl text-[#C5CCE0] font-light">
               Strategic architecture for complex institutional conflict environments.
             </p>
