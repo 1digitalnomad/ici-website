@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Youtube } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
 import logoPath from "@assets/ICI_Logo_-_Jun_2026_1781230461177.png";
 
 export function Footer() {
@@ -22,12 +22,6 @@ export function Footer() {
             <div className="flex items-center gap-4">
               <a href="#" aria-label="LinkedIn" className="text-white/40 hover:text-white transition-colors" data-testid="link-footer-linkedin">
                 <Linkedin className="h-5 w-5" />
-              </a>
-              <a href="#" aria-label="Twitter / X" className="text-white/40 hover:text-white transition-colors" data-testid="link-footer-twitter">
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a href="#" aria-label="YouTube" className="text-white/40 hover:text-white transition-colors" data-testid="link-footer-youtube">
-                <Youtube className="h-5 w-5" />
               </a>
             </div>
           </div>
