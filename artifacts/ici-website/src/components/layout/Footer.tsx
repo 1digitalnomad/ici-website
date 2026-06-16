@@ -20,7 +20,7 @@ export function Footer() {
             </p>
             {/* Social icons */}
             <div className="flex items-center gap-4">
-              <a href="#" aria-label="LinkedIn" className="text-white/40 hover:text-white transition-colors" data-testid="link-footer-linkedin">
+              <a href="https://www.linkedin.com/in/markhpatterson/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-white/40 hover:text-white transition-colors" data-testid="link-footer-linkedin">
                 <Linkedin className="h-5 w-5" />
               </a>
             </div>
