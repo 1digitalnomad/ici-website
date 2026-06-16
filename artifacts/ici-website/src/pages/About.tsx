@@ -207,7 +207,7 @@ export default function About() {
             </motion.p>
             <motion.div variants={FADE_UP}>
               <Button asChild size="lg" className="bg-[#A60F2B] hover:bg-[#8B0C23] text-white rounded-none h-14 px-10 text-base">
-                <Link href="/contact">Schedule a Consultation</Link>
+                <a href="https://calendly.com/ici-consulting/ici-business-meeting" target="_blank" rel="noopener noreferrer">Schedule a Consultation</a>
               </Button>
             </motion.div>
           </motion.div>

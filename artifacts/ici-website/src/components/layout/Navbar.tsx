@@ -42,7 +42,7 @@ export function Navbar() {
               </Link>
             ))}
             <Button asChild className="bg-[#A60F2B] hover:bg-[#8B0C23] text-white rounded-none">
-              <Link href="/contact" data-testid="link-nav-cta">Schedule Consultation</Link>
+              <a href="https://calendly.com/ici-consulting/ici-business-meeting" target="_blank" rel="noopener noreferrer" data-testid="link-nav-cta">Schedule Consultation</a>
             </Button>
           </div>
 
@@ -78,9 +78,9 @@ export function Navbar() {
             ))}
             <div className="px-3 py-2">
               <Button asChild className="w-full bg-[#A60F2B] hover:bg-[#8B0C23] text-white rounded-none">
-                <Link href="/contact" onClick={() => setIsOpen(false)} data-testid="link-mobile-nav-cta">
+                <a href="https://calendly.com/ici-consulting/ici-business-meeting" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} data-testid="link-mobile-nav-cta">
                   Schedule Consultation
-                </Link>
+                </a>
               </Button>
             </div>
           </div>
