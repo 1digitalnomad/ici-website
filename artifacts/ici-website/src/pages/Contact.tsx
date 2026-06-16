@@ -33,6 +33,8 @@ const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
   corporateEntity: z.string().min(2, "Corporate entity / Institution name is required"),
   professionalTitle: z.string().min(2, "Professional title is required"),
+  email: z.string().email("A valid email address is required"),
+  phone: z.string().optional(),
   sector: z.string().min(1, "Sector is required"),
   serviceTrack: z.string().min(1, "Service track is required"),
 });
@@ -46,6 +48,8 @@ export default function Contact() {
       fullName: "",
       corporateEntity: "",
       professionalTitle: "",
+      email: "",
+      phone: "",
       sector: "",
       serviceTrack: "",
     },
@@ -142,7 +146,15 @@ export default function Contact() {
             ) : (
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8" data-testid="form-contact">
-                  
+
+                  {/* Intro copy */}
+                  <div className="border-l-4 border-[#043F8C] pl-5">
+                    <h2 className="text-xl font-serif font-bold text-[#043F8C] mb-2">Start the conversation.</h2>
+                    <p className="text-[#4A6090] text-sm leading-relaxed">
+                      This intake form routes your inquiry directly to ICI's principal advisor. Completing it takes under two minutes and gives us the context we need to respond meaningfully — rather than with a generic reply. There is no obligation. If your situation fits our scope, we will propose a focused, confidential consultation at no initial cost.
+                    </p>
+                  </div>
+
                   <div className="space-y-6">
                     <FormField
                       control={form.control}
@@ -185,6 +197,35 @@ export default function Contact() {
                         </FormItem>
                       )}
                     />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[#043F8C] font-medium">Email Address</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-email" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[#043F8C] font-medium">Phone <span className="text-[#4A6090] font-normal">(optional)</span></FormLabel>
+                            <FormControl>
+                              <Input type="tel" placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-phone" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <FormField
