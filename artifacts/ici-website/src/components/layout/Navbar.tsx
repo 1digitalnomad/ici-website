@@ -22,7 +22,7 @@ export function Navbar() {
         <div className="flex justify-between h-20">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0 flex items-center" data-testid="link-home-logo">
-              <img src={logoPath} alt="ICI Logo" className="h-10 w-auto object-contain" />
+              <img src={logoPath} alt="ICI Logo" className="h-14 w-auto object-contain" />
             </Link>
           </div>
           
