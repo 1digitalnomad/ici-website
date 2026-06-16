@@ -76,6 +76,26 @@ export default function Home() {
             <rect width="100%" height="100%" fill="url(#hg2)" />
             <rect width="100%" height="100%" fill="url(#hg3)" />
           </svg>
+          {/* Fluid geometric curves — right-side decorative layer */}
+          <svg
+            className="absolute inset-0 w-full h-full"
+            viewBox="0 0 1440 700"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            {/* Widest sweeping ribbon — anchors the composition */}
+            <path d="M 1440,0 C 1150,180 1380,420 1080,560 C 780,700 1020,700 900,700" stroke="#EEF2FA" strokeWidth="1.5" opacity="0.07" />
+            {/* Primary cluster — 4 tightly-grouped organic curves */}
+            <path d="M 1440,60 C 1200,200 1360,400 1120,530 C 880,660 1060,700 960,700" stroke="#C5CCE0" strokeWidth="1.2" opacity="0.09" />
+            <path d="M 1440,160 C 1260,270 1360,440 1180,560 C 1000,680 1140,700 1040,700" stroke="#C5CCE0" strokeWidth="1" opacity="0.08" />
+            <path d="M 1440,270 C 1310,350 1360,490 1240,590 C 1120,690 1220,700 1130,700" stroke="#C5CCE0" strokeWidth="1" opacity="0.07" />
+            <path d="M 1440,380 C 1350,430 1370,540 1290,610 C 1210,680 1290,700 1220,700" stroke="#C5CCE0" strokeWidth="0.8" opacity="0.06" />
+            {/* Trailing outer curve — extends further left for depth */}
+            <path d="M 1200,0 C 980,140 1140,340 920,480 C 700,620 900,680 780,700" stroke="#C5CCE0" strokeWidth="0.8" opacity="0.05" />
+            {/* Faint echo curve — creates layered depth */}
+            <path d="M 1320,0 C 1080,160 1260,380 1020,520 C 780,660 980,700 860,700" stroke="#C5CCE0" strokeWidth="0.6" opacity="0.04" />
+          </svg>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div 
