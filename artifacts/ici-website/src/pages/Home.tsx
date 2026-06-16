@@ -76,23 +76,6 @@ export default function Home() {
             <rect width="100%" height="100%" fill="url(#hg2)" />
             <rect width="100%" height="100%" fill="url(#hg3)" />
           </svg>
-          {/* Arcs */}
-          <svg
-            className="absolute top-0 right-0 h-full w-auto"
-            viewBox="0 0 900 700"
-            preserveAspectRatio="xMaxYMin meet"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <g stroke="#C5CCE0" strokeWidth="1" fill="none">
-              <path d="M 750,0 A 150,150 0 0,1 900,150" opacity="0.18" />
-              <path d="M 600,0 A 300,300 0 0,1 900,300" opacity="0.14" />
-              <path d="M 450,0 A 450,450 0 0,1 900,450" opacity="0.11" />
-              <path d="M 300,0 A 600,600 0 0,1 900,600" opacity="0.08" />
-              <path d="M 150,0 A 750,750 0 0,1 900,750" opacity="0.06" />
-              <path d="M 0,0 A 900,900 0 0,1 900,900" opacity="0.04" />
-            </g>
-          </svg>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div 
