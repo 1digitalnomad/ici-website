@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import heroVideo from "@assets/ombuds_video_overlay_1781571402883.mp4";
 
 const FADE_UP = {
   hidden: { opacity: 0, y: 30 },
@@ -42,6 +43,19 @@ export default function Home() {
       >
         {/* Glow blobs + radial arc overlay */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          {/* Video background — layer 1 */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="absolute inset-0 w-full h-full object-cover opacity-20"
+          >
+            <source src={heroVideo} type="video/mp4" />
+          </video>
+          {/* Navy dampening overlay — layer 2: mutes video so text stays readable */}
+          <div className="absolute inset-0 bg-[#021D42]/65" />
           {/* Glow blobs */}
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
