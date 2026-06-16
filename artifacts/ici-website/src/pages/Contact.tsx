@@ -22,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
 import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 const FADE_UP = {
@@ -38,9 +37,6 @@ const formSchema = z.object({
   phone: z.string().optional(),
   sector: z.string().min(1, "Sector is required"),
   serviceTrack: z.string().min(1, "Service track is required"),
-  disclaimerAccepted: z.boolean().refine(val => val === true, {
-    message: "You must acknowledge and accept these terms to proceed.",
-  }),
 });
 
 export default function Contact() {
@@ -56,7 +52,6 @@ export default function Contact() {
       phone: "",
       sector: "",
       serviceTrack: "",
-      disclaimerAccepted: false,
     },
   });
 
@@ -290,36 +285,6 @@ export default function Contact() {
                       Notice: This is a commercial procurement channel. Do not include personally identifiable employee names, active legal complaints, or specific open grievance details within this intake portal.
                     </p>
                   </div>
-
-                  {/* Disclaimer of Advice & Implied Relationship */}
-                  <FormField
-                    control={form.control}
-                    name="disclaimerAccepted"
-                    render={({ field }) => (
-                      <FormItem className="border border-[#C5CCE0] bg-[#EEF2FA] p-5 space-y-0">
-                        <div className="mb-3">
-                          <p className="text-xs font-bold text-[#043F8C] uppercase tracking-widest mb-2">Disclaimer of Advice &amp; Implied Relationship</p>
-                          <p className="text-xs text-[#4A6090] leading-relaxed">
-                            By downloading or interacting with ICI sample organizational tools, you acknowledge that these resources are provided strictly for educational and illustrative purposes to demonstrate macro systems methodology. Interaction with these templates does not constitute formal legal advice, psychological counseling, or the establishment of a professional-client or ombuds-visitor relationship with ICI. These resources are not a substitute for formal internal dispute resolution channels or professional legal counsel.
-                          </p>
-                        </div>
-                        <div className="flex items-start gap-3 pt-1">
-                          <FormControl>
-                            <Checkbox
-                              checked={field.value}
-                              onCheckedChange={field.onChange}
-                              className="mt-0.5 rounded-none border-[#043F8C] data-[state=checked]:bg-[#043F8C] data-[state=checked]:border-[#043F8C]"
-                              data-testid="checkbox-disclaimer"
-                            />
-                          </FormControl>
-                          <FormLabel className="text-sm font-medium text-[#043F8C] leading-snug cursor-pointer">
-                            I acknowledge and accept these terms.
-                          </FormLabel>
-                        </div>
-                        <FormMessage className="pt-1" />
-                      </FormItem>
-                    )}
-                  />
 
                   <Button type="submit" className="w-full h-14 text-base rounded-none bg-[#043F8C] hover:bg-[#033478] text-white" data-testid="button-submit-inquiry">
                     Submit Inquiry
