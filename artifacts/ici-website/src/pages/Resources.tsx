@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import heroPhoto from "@assets/dylan-gillis-KdeqA3aTnBY-unsplash_1781673269755.jpg";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -67,6 +68,10 @@ export default function Resources() {
         style={{ background: 'linear-gradient(135deg, #0B52A8 0%, #043F8C 45%, #021D42 100%)' }}
       >
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+          {/* Photo background — layer 1 */}
+          <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover opacity-[0.15]" />
+          {/* Navy dampening overlay — layer 2 */}
+          <div className="absolute inset-0 bg-[#021D42]/75" />
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="rg1" cx="78%" cy="18%" r="38%">
