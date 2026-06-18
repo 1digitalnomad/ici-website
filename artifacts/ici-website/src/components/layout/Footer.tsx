@@ -48,7 +48,7 @@ export function Footer() {
               </a>
               <div className="flex items-start gap-3 text-sm text-white/80" data-testid="text-footer-address">
                 <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0 text-white/50" />
-                <span>1055 Wilshire Blvd, Suite 1800<br />Los Angeles, CA 90017</span>
+                <span>3660 E. Colorado Blvd. #1252<br />Pasadena, CA 91107</span>
               </div>
             </div>
           </div>
@@ -68,7 +68,7 @@ export function Footer() {
             © 2026 Institutional Conflict Intelligence. All rights reserved.
           </p>
           <p className="text-xs text-white/50">
-            Los Angeles, CA
+            Pasadena, CA
           </p>
         </div>
       </div>
