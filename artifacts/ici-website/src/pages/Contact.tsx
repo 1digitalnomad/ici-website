@@ -15,6 +15,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -31,13 +32,11 @@ const FADE_UP = {
 };
 
 const formSchema = z.object({
-  fullName: z.string().min(2, "Full name is required"),
-  corporateEntity: z.string().min(2, "Corporate entity / Institution name is required"),
-  professionalTitle: z.string().min(2, "Professional title is required"),
-  email: z.string().email("A valid email address is required"),
-  phone: z.string().optional(),
-  sector: z.string().min(1, "Sector is required"),
-  serviceTrack: z.string().min(1, "Service track is required"),
+  name: z.string().min(2, "Name is required"),
+  organization: z.string().min(2, "Organization / Institution is required"),
+  email: z.string().email("A valid professional email address is required"),
+  serviceType: z.string().min(1, "Please select how ICI can help you"),
+  description: z.string().min(10, "Please provide a brief description"),
 });
 
 export default function Contact() {
@@ -46,13 +45,11 @@ export default function Contact() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      fullName: "",
-      corporateEntity: "",
-      professionalTitle: "",
+      name: "",
+      organization: "",
       email: "",
-      phone: "",
-      sector: "",
-      serviceTrack: "",
+      serviceType: "",
+      description: "",
     },
   });
 
@@ -163,12 +160,12 @@ export default function Contact() {
                   <div className="space-y-6">
                     <FormField
                       control={form.control}
-                      name="fullName"
+                      name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Full Name</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-fullname" {...field} />
+                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-name" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -177,12 +174,12 @@ export default function Contact() {
 
                     <FormField
                       control={form.control}
-                      name="corporateEntity"
+                      name="organization"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Corporate Entity / Institution Name</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Organization / Institution</FormLabel>
                           <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-entity" {...field} />
+                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-organization" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -191,97 +188,63 @@ export default function Contact() {
 
                     <FormField
                       control={form.control}
-                      name="professionalTitle"
+                      name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Professional Title</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Professional Email Address</FormLabel>
                           <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-title" {...field} />
+                            <Input type="email" placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-email" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-[#043F8C] font-medium">Email Address</FormLabel>
+                    <FormField
+                      control={form.control}
+                      name="serviceType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[#043F8C] font-medium">How can I help you?</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
-                              <Input type="email" placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-email" {...field} />
+                              <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-service-type">
+                                <SelectValue placeholder="Select an option" />
+                              </SelectTrigger>
                             </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="phone"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-[#043F8C] font-medium">Phone <span className="text-[#4A6090] font-normal">(optional)</span></FormLabel>
-                            <FormControl>
-                              <Input type="tel" placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-phone" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
+                            <SelectContent className="rounded-none border-[#C5CCE0]">
+                              <SelectItem value="Launching a New Ombuds Program">Launching a New Ombuds Program</SelectItem>
+                              <SelectItem value="Realigning / Assessing an Existing Conflict System">Realigning / Assessing an Existing Conflict System</SelectItem>
+                              <SelectItem value="Leadership Transition & Strategic Alignment Support">Leadership Transition & Strategic Alignment Support</SelectItem>
+                              <SelectItem value="Charter / Terms of Use Development">Charter / Terms of Use Development</SelectItem>
+                              <SelectItem value="Training & Conflict Competence Workshops">Training & Conflict Competence Workshops</SelectItem>
+                              <SelectItem value="Consultant Partnership / Collaboration Inquiry">Consultant Partnership / Collaboration Inquiry</SelectItem>
+                              <SelectItem value="Other / General Inquiry">Other / General Inquiry</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <FormField
-                        control={form.control}
-                        name="sector"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-[#043F8C] font-medium">Sector</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                              <FormControl>
-                                <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-sector">
-                                  <SelectValue placeholder="Select a sector" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent className="rounded-none border-[#C5CCE0]">
-                                <SelectItem value="Colleges & Universities">Colleges & Universities</SelectItem>
-                                <SelectItem value="Government Agencies">Government Agencies</SelectItem>
-                                <SelectItem value="Mission-Driven & NGOs">Mission-Driven & NGOs</SelectItem>
-                                <SelectItem value="High-Stakes Event Hosts">High-Stakes Event Hosts</SelectItem>
-                                <SelectItem value="Advisory & Search Partners">Advisory & Search Partners</SelectItem>
-                                <SelectItem value="Other">Other</SelectItem>
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="serviceTrack"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-[#043F8C] font-medium">Service Track of Interest</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                              <FormControl>
-                                <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-service-track">
-                                  <SelectValue placeholder="Select a track" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent className="rounded-none border-[#C5CCE0]">
-                                <SelectItem value="System Design">System Design</SelectItem>
-                                <SelectItem value="Audit">Audit</SelectItem>
-                                <SelectItem value="Retainer Support">Retainer Support</SelectItem>
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
+                    <FormField
+                      control={form.control}
+                      name="description"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[#043F8C] font-medium">Brief description of your goals or current challenges</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Please do not include any confidential information."
+                              className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C] min-h-[120px] resize-none"
+                              data-testid="textarea-description"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                   </div>
 
                   <div className="border-2 border-[#A60F2B] bg-[#EEF2FA] p-4 flex items-start gap-4">
