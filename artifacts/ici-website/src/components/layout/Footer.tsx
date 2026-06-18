@@ -42,9 +42,9 @@ export function Footer() {
           <div className="md:col-span-3">
             <h4 className="text-xs font-semibold tracking-widest uppercase text-white/50 mb-5">Contact</h4>
             <div className="flex flex-col space-y-4">
-              <a href="tel:+13105550182" className="flex items-start gap-3 text-sm text-white/80 hover:text-white transition-colors group" data-testid="link-footer-phone">
+              <a href="tel:+16827772583" className="flex items-start gap-3 text-sm text-white/80 hover:text-white transition-colors group" data-testid="link-footer-phone">
                 <Phone className="h-4 w-4 mt-0.5 flex-shrink-0 text-white/50 group-hover:text-white/80 transition-colors" />
-                +1 (310) 555-0182
+                682-777-2583
               </a>
               <div className="flex items-start gap-3 text-sm text-white/80" data-testid="text-footer-address">
                 <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0 text-white/50" />
