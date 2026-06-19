@@ -55,7 +55,7 @@ export default function Home() {
             <source src={heroVideo} type="video/mp4" />
           </video>
           {/* Navy dampening overlay — layer 2: mutes video so text stays readable */}
-          <div className="absolute inset-0 bg-[#021D42]/65" />
+          <div className="absolute inset-0 bg-[#021D42]/60" />
           {/* Glow blobs */}
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
