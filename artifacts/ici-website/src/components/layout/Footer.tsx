@@ -35,6 +35,7 @@ export function Footer() {
               <Link href="/services" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-footer-services">Services</Link>
               <Link href="/resources" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-footer-resources">Resources</Link>
               <Link href="/contact" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-footer-contact">Contact</Link>
+              <Link href="/faq" className="text-sm text-white/80 hover:text-white transition-colors" data-testid="link-footer-faq">FAQ</Link>
             </div>
           </div>
 
