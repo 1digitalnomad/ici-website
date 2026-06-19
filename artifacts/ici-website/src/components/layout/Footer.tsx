@@ -57,7 +57,7 @@ export function Footer() {
           {/* Disclaimer */}
           <div className="md:col-span-3">
             <h4 className="text-xs font-semibold tracking-widest uppercase text-white/50 mb-5">Disclaimer</h4>
-            <p className="text-xs leading-relaxed text-white/60" data-testid="text-footer-disclaimer">
+            <p className="text-xs leading-relaxed text-[#ffffffcc]" data-testid="text-footer-disclaimer">
               ICI is an independent advisory practice. We do not render formal legal advice or statutory administrative notice. Downloading templates or sending inquiries does not initiate an ombuds engagement or establish a privileged consultant-client relationship.
             </p>
           </div>
