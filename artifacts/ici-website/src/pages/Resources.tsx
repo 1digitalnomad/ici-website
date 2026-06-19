@@ -71,7 +71,7 @@ export default function Resources() {
           {/* Photo background — layer 1 */}
           <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover opacity-[0.15]" />
           {/* Navy dampening overlay — layer 2 */}
-          <div className="absolute inset-0 bg-[#021D42]/75" />
+          <div className="absolute inset-0 bg-[#021D42]/70" />
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="rg1" cx="78%" cy="18%" r="38%">
