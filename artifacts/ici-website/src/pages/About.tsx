@@ -18,6 +18,12 @@ const STAGGER = {
 
 const CREDENTIALS = [
   {
+    label: "Professional Certification",
+    value: "Certified Organizational Ombuds",
+    detail: "Awarded by the International Ombuds Association — the field's highest individual practice credential, recognizing demonstrated competency in IOA standards.",
+    link: { href: "https://ioa.memberclicks.net/certification-for-individuals", text: "About IOA Certification →" }
+  },
+  {
     label: "Military Service",
     value: "24-Year Air Force Career",
     detail: "Senior advisor in law, operations, ethics, negotiation, and institutional risk across the U.S. and overseas."
@@ -176,7 +182,7 @@ export default function About() {
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={STAGGER}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {CREDENTIALS.map((cred, i) => (
               <motion.div
@@ -184,11 +190,21 @@ export default function About() {
                 variants={FADE_UP}
                 whileHover={{ y: -4, boxShadow: "0 12px 32px rgba(0,0,0,0.09)" }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                className="bg-white border-t-4 border-[#043F8C] hover:border-[#A60F2B] px-8 py-8 shadow-sm cursor-default"
+                className="bg-white border-t-4 border-[#043F8C] hover:border-[#A60F2B] px-8 py-8 shadow-sm cursor-default flex flex-col"
               >
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#A60F2B] mb-3">{cred.label}</p>
                 <h3 className="text-xl font-serif text-[#043F8C] mb-4 leading-snug">{cred.value}</h3>
-                <p className="text-sm text-[#4A6090] leading-relaxed">{cred.detail}</p>
+                <p className="text-sm text-[#4A6090] leading-relaxed flex-1">{cred.detail}</p>
+                {'link' in cred && cred.link && (
+                  <a
+                    href={cred.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 text-xs font-semibold text-[#043F8C] hover:text-[#A60F2B] transition-colors underline-offset-2 hover:underline"
+                  >
+                    {cred.link.text}
+                  </a>
+                )}
               </motion.div>
             ))}
           </motion.div>

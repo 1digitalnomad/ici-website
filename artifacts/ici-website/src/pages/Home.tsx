@@ -145,6 +145,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Credentials Trust Bar */}
+      <section className="py-10 bg-white border-b border-[#C5CCE0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={STAGGER}
+            className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-[#C5CCE0]"
+          >
+            {[
+              { label: "IOA Certified Organizational Ombuds", href: "https://ioa.memberclicks.net/certification-for-individuals" },
+              { label: "LL.M. — International Dispute Resolution", href: null },
+              { label: "24-Year Air Force Leadership Career", href: null },
+              { label: "8+ Years Higher-Education Ombuds Practice", href: null },
+            ].map((item, i) => (
+              <motion.div key={i} variants={FADE_UP} className="px-8 py-3 text-center">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-[#043F8C] hover:text-[#A60F2B] transition-colors underline-offset-2 hover:underline"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <span className="text-sm font-semibold text-[#043F8C]">{item.label}</span>
+                )}
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* Sector Hub */}
       <section className="py-24 bg-white border-b border-[#C5CCE0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

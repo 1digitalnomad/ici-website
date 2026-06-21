@@ -18,6 +18,17 @@ export function Footer() {
             <p className="text-sm text-white/80 leading-relaxed max-w-xs">
               Strategic architecture for institutional conflict management systems.
             </p>
+            {/* IOA Certification */}
+            <a
+              href="https://ioa.memberclicks.net/certification-for-individuals"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs text-[#C5CCE0]/70 hover:text-[#C5CCE0] transition-colors group"
+              data-testid="link-footer-ioa"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A60F2B] flex-shrink-0" />
+              IOA Certified Organizational Ombuds
+            </a>
             {/* Social icons */}
             <div className="flex items-center gap-4">
               <a href="https://www.linkedin.com/in/markhpatterson/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-white/70 hover:text-white transition-colors" data-testid="link-footer-linkedin">
