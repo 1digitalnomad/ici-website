@@ -20,7 +20,8 @@ const STAGGER = {
 const RESOURCES = [
   {
     title: "The Interactive Conflict Mapping Tool",
-    description: "A visual, self-directed worksheet enabling users to map internal power dynamics, informal lines of influence, and potential operational moves."
+    description: "A visual, self-directed worksheet enabling users to map internal power dynamics, informal lines of influence, and potential operational moves.",
+    pdf: "/ICI_Conflict_Mapping_Sampler_Worksheet.pdf"
   },
   {
     title: "The 'Key Moments' Preparation Worksheet",
@@ -46,7 +47,12 @@ export default function Resources() {
 
   const handleProceed = () => {
     if (termsAccepted && pendingResource !== null) {
-      setActiveResource(pendingResource);
+      const resource = RESOURCES[pendingResource] as typeof RESOURCES[0] & { pdf?: string };
+      if (resource.pdf) {
+        window.open(resource.pdf, "_blank", "noopener,noreferrer");
+      } else {
+        setActiveResource(pendingResource);
+      }
       setModalOpen(false);
     }
   };
