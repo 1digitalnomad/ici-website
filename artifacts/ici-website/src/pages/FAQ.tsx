@@ -109,7 +109,8 @@ const FAQS = [
       },
       {
         q: "How do we begin working with ICI?",
-        a: "The best first step is a confidential discovery conversation. You can schedule one directly through the Calendly link on this site or submit an inquiry through the Contact page. There is no obligation — just a focused exchange about where your organization is and what better might look like."
+        a: "The best first step is a confidential discovery conversation. You can schedule one directly through the Calendly link on this site or submit an inquiry through the Contact page. There is no obligation — just a focused exchange about where your organization is and what better might look like.",
+        inlineLinks: [{ text: "Contact page", href: "/contact" }]
       }
     ]
   }
