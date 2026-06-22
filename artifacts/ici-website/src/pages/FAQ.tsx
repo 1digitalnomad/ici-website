@@ -22,7 +22,8 @@ const FAQS = [
     items: [
       {
         q: "What is an organizational ombuds?",
-        a: "An organizational ombuds is a confidential, impartial, and independent resource that helps members of an organization address concerns informally, and helps organizations learn more about themselves. Unlike formal HR processes, an ombuds does not adjudicate complaints, keep formal records, determine policy, or take other action on behalf of the organization. Instead, they help visitors explore options, navigate conflicts, and find pathways forward — without triggering a formal process the visitor may not want."
+        a: "An organizational ombuds is a confidential, impartial, and independent resource that helps members of an organization address concerns informally, and helps organizations learn more about themselves. Unlike formal HR processes, an ombuds does not adjudicate complaints, keep formal records, determine policy, or take other action on behalf of the organization. Instead, they help visitors explore options, navigate conflicts, and find pathways forward — without triggering a formal process the visitor may not want.",
+        link: { href: "https://ioa.memberclicks.net/what-is-an-ombuds-", text: "Learn more from the International Ombuds Association" }
       },
       {
         q: "What are the four standards of ombuds practice?",
@@ -107,7 +108,7 @@ const FAQS = [
   }
 ];
 
-function AccordionItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpen: boolean; onToggle: () => void }) {
+function AccordionItem({ q, a, link, isOpen, onToggle }: { q: string; a: string; link?: { href: string; text: string }; isOpen: boolean; onToggle: () => void }) {
   return (
     <motion.div variants={FADE_UP} className="border-b border-[#C5CCE0] last:border-b-0">
       <button
@@ -131,9 +132,22 @@ function AccordionItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpe
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <p className="pb-5 text-[#4A6090] leading-relaxed text-sm md:text-base">
+            <p className="text-[#4A6090] leading-relaxed text-sm md:text-base">
               {a}
             </p>
+            {link && (
+              <p className="pb-5 mt-3 text-sm">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#043F8C] font-semibold hover:text-[#A60F2B] transition-colors underline-offset-2 hover:underline"
+                >
+                  {link.text} →
+                </a>
+              </p>
+            )}
+            {!link && <div className="pb-5" />}
           </motion.div>
         )}
       </AnimatePresence>
@@ -226,6 +240,7 @@ export default function FAQ() {
                       key={ii}
                       q={item.q}
                       a={item.a}
+                      link={'link' in item ? item.link : undefined}
                       isOpen={openItem === `${si}-${ii}`}
                       onToggle={() => toggle(`${si}-${ii}`)}
                     />
