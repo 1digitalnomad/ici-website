@@ -54,7 +54,8 @@ const FAQS = [
       },
       {
         q: "We already have an ombuds. Can ICI still help?",
-        a: "Yes. Many ICI engagements involve existing programs. Common entry points include charter review and governance modernization, program benchmarking against best practices and guidance on meeting International Ombuds Association Program Certification standards, intake system redesign, confidential reporting framework improvements, or leadership briefings on how to use the ombuds function strategically. ICI can work alongside an existing ombuds or engage directly with program leadership."
+        a: "Yes. Many ICI engagements involve existing programs. Common entry points include charter review and governance modernization, program benchmarking against best practices and guidance on meeting International Ombuds Association Program Certification standards, intake system redesign, confidential reporting framework improvements, or leadership briefings on how to use the ombuds function strategically. ICI can work alongside an existing ombuds or engage directly with program leadership.",
+        inlineLinks: [{ text: "International Ombuds Association Program Certification standards", href: "https://ioa.memberclicks.net/certification-for-programs-and-offices" }]
       },
       {
         q: "Does ICI serve as an ombuds practitioner for organizations?",
@@ -114,7 +115,30 @@ const FAQS = [
   }
 ];
 
-function AccordionItem({ q, a, bullets, link, isOpen, onToggle }: { q: string; a: string; bullets?: { term: string; detail: string }[]; link?: { href: string; text: string }; isOpen: boolean; onToggle: () => void }) {
+function renderWithInlineLinks(text: string, inlineLinks?: { text: string; href: string }[]) {
+  if (!inlineLinks?.length) return text;
+  const parts: (string | JSX.Element)[] = [text];
+  inlineLinks.forEach(({ text: phrase, href }) => {
+    const next: (string | JSX.Element)[] = [];
+    parts.forEach((part) => {
+      if (typeof part !== "string") { next.push(part); return; }
+      const idx = part.indexOf(phrase);
+      if (idx === -1) { next.push(part); return; }
+      if (idx > 0) next.push(part.slice(0, idx));
+      next.push(
+        <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+          className="text-[#043F8C] font-semibold hover:text-[#A60F2B] transition-colors underline-offset-2 hover:underline">
+          {phrase}
+        </a>
+      );
+      if (idx + phrase.length < part.length) next.push(part.slice(idx + phrase.length));
+    });
+    parts.splice(0, parts.length, ...next);
+  });
+  return parts;
+}
+
+function AccordionItem({ q, a, bullets, inlineLinks, link, isOpen, onToggle }: { q: string; a: string; bullets?: { term: string; detail: string }[]; inlineLinks?: { text: string; href: string }[]; link?: { href: string; text: string }; isOpen: boolean; onToggle: () => void }) {
   return (
     <motion.div variants={FADE_UP} className="border-b border-[#C5CCE0] last:border-b-0">
       <button
@@ -139,7 +163,7 @@ function AccordionItem({ q, a, bullets, link, isOpen, onToggle }: { q: string; a
             className="overflow-hidden"
           >
             <p className="text-[#4A6090] leading-relaxed text-sm md:text-base">
-              {a}
+              {renderWithInlineLinks(a, inlineLinks)}
             </p>
             {bullets && (
               <ul className="mt-3 space-y-2">
@@ -257,6 +281,7 @@ export default function FAQ() {
                       q={item.q}
                       a={item.a}
                       bullets={'bullets' in item ? item.bullets : undefined}
+                      inlineLinks={'inlineLinks' in item ? item.inlineLinks : undefined}
                       link={'link' in item ? item.link : undefined}
                       isOpen={openItem === `${si}-${ii}`}
                       onToggle={() => toggle(`${si}-${ii}`)}
