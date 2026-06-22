@@ -27,7 +27,13 @@ const FAQS = [
       },
       {
         q: "What are the four standards of ombuds practice?",
-        a: "The International Ombuds Association (IOA) defines four core standards: Confidentiality — the ombuds holds all communications in strict confidence and does not reveal identifying information without consent; Independence — the ombuds operates separately from other organizational entities and reports to the highest level of the organization for administrative support and institutional insight; Impartiality — an ombuds advocates for fair processes, not for individuals or outcomes; and Informality — an ombuds does not participate in any formal adjudicative or administrative procedures, or determine policy, although ombuds can identify areas where new and updated policies and procedures can improve organizational health."
+        a: "The International Ombuds Association (IOA) defines four core standards:",
+        bullets: [
+          { term: "Confidentiality", detail: "The ombuds holds all communications in strict confidence and does not reveal identifying information without consent." },
+          { term: "Independence", detail: "The ombuds operates separately from other organizational entities and reports to the highest level of the organization for administrative support and institutional insight." },
+          { term: "Impartiality", detail: "An ombuds advocates for fair processes, not for individuals or outcomes." },
+          { term: "Informality", detail: "An ombuds does not participate in any formal adjudicative or administrative procedures, or determine policy, although ombuds can identify areas where new and updated policies and procedures can improve organizational health." }
+        ]
       },
       {
         q: "How is an ombuds different from HR, Legal, or an EEO office?",
@@ -108,7 +114,7 @@ const FAQS = [
   }
 ];
 
-function AccordionItem({ q, a, link, isOpen, onToggle }: { q: string; a: string; link?: { href: string; text: string }; isOpen: boolean; onToggle: () => void }) {
+function AccordionItem({ q, a, bullets, link, isOpen, onToggle }: { q: string; a: string; bullets?: { term: string; detail: string }[]; link?: { href: string; text: string }; isOpen: boolean; onToggle: () => void }) {
   return (
     <motion.div variants={FADE_UP} className="border-b border-[#C5CCE0] last:border-b-0">
       <button
@@ -135,6 +141,16 @@ function AccordionItem({ q, a, link, isOpen, onToggle }: { q: string; a: string;
             <p className="text-[#4A6090] leading-relaxed text-sm md:text-base">
               {a}
             </p>
+            {bullets && (
+              <ul className="mt-3 space-y-2">
+                {bullets.map((b, i) => (
+                  <li key={i} className="flex gap-3 text-sm md:text-base text-[#4A6090] leading-relaxed">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#A60F2B] flex-shrink-0" />
+                    <span><span className="font-semibold text-[#043F8C]">{b.term}:</span> {b.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {link && (
               <p className="pb-5 mt-3 text-sm">
                 <a
@@ -240,6 +256,7 @@ export default function FAQ() {
                       key={ii}
                       q={item.q}
                       a={item.a}
+                      bullets={'bullets' in item ? item.bullets : undefined}
                       link={'link' in item ? item.link : undefined}
                       isOpen={openItem === `${si}-${ii}`}
                       onToggle={() => toggle(`${si}-${ii}`)}
