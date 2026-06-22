@@ -238,10 +238,10 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={FADE_UP}
-            className="mb-16 text-center"
+            className="mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-serif font-bold tracking-tight text-[#043F8C] mb-4">Signature Methodology</h2>
-            <div className="w-16 h-[3px] bg-[#A60F2B] mx-auto"></div>
+            <div className="w-16 h-[3px] bg-[#A60F2B]"></div>
           </motion.div>
 
           {/* Desktop flow — cards + chevron connectors */}
