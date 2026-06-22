@@ -1,8 +1,6 @@
 import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import heroPhoto from "@assets/dylan-gillis-KdeqA3aTnBY-unsplash_1781673269755.jpg";
 
@@ -139,68 +137,40 @@ function renderWithInlineLinks(text: string, inlineLinks?: { text: string; href:
   return parts;
 }
 
-function AccordionItem({ q, a, bullets, inlineLinks, link, isOpen, onToggle }: { q: string; a: string; bullets?: { term: string; detail: string }[]; inlineLinks?: { text: string; href: string }[]; link?: { href: string; text: string }; isOpen: boolean; onToggle: () => void }) {
+function FAQItem({ q, a, bullets, inlineLinks, link }: { q: string; a: string; bullets?: { term: string; detail: string }[]; inlineLinks?: { text: string; href: string }[]; link?: { href: string; text: string } }) {
   return (
-    <motion.div variants={FADE_UP} className="border-b border-[#C5CCE0] last:border-b-0">
-      <button
-        onClick={onToggle}
-        className="w-full flex items-start justify-between gap-4 py-5 text-left group"
-        aria-expanded={isOpen}
-      >
-        <span className="text-base font-serif text-[#043F8C] group-hover:text-[#A60F2B] transition-colors leading-snug pr-2">
-          {q}
-        </span>
-        <ChevronDown
-          className={`flex-shrink-0 h-5 w-5 mt-0.5 text-[#4A6090] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-        />
-      </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden"
+    <motion.div variants={FADE_UP} className="border-b border-[#C5CCE0] last:border-b-0 py-6">
+      <p className="text-base font-serif font-semibold text-[#043F8C] leading-snug mb-3">{q}</p>
+      <p className="text-[#4A6090] leading-relaxed text-sm md:text-base">
+        {renderWithInlineLinks(a, inlineLinks)}
+      </p>
+      {bullets && (
+        <ul className="mt-3 space-y-2">
+          {bullets.map((b, i) => (
+            <li key={i} className="flex gap-3 text-sm md:text-base text-[#4A6090] leading-relaxed">
+              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#A60F2B] flex-shrink-0" />
+              <span><span className="font-semibold text-[#043F8C]">{b.term}:</span> {b.detail}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {link && (
+        <p className="mt-3 text-sm">
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#043F8C] font-semibold hover:text-[#A60F2B] transition-colors underline-offset-2 hover:underline"
           >
-            <p className="text-[#4A6090] leading-relaxed text-sm md:text-base">
-              {renderWithInlineLinks(a, inlineLinks)}
-            </p>
-            {bullets && (
-              <ul className="mt-3 space-y-2">
-                {bullets.map((b, i) => (
-                  <li key={i} className="flex gap-3 text-sm md:text-base text-[#4A6090] leading-relaxed">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#A60F2B] flex-shrink-0" />
-                    <span><span className="font-semibold text-[#043F8C]">{b.term}:</span> {b.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {link && (
-              <p className="pb-5 mt-3 text-sm">
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#043F8C] font-semibold hover:text-[#A60F2B] transition-colors underline-offset-2 hover:underline"
-                >
-                  {link.text} →
-                </a>
-              </p>
-            )}
-            {!link && <div className="pb-5" />}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {link.text} →
+          </a>
+        </p>
+      )}
     </motion.div>
   );
 }
 
 export default function FAQ() {
-  const [openItem, setOpenItem] = useState<string | null>("0-0");
-
-  const toggle = (key: string) => setOpenItem(prev => prev === key ? null : key);
-
   return (
     <Layout>
       <Helmet>
@@ -277,15 +247,13 @@ export default function FAQ() {
                 </div>
                 <motion.div variants={STAGGER} className="bg-[#EEF2FA] px-6 md:px-8 rounded-none border-l-4 border-[#043F8C]">
                   {section.items.map((item, ii) => (
-                    <AccordionItem
+                    <FAQItem
                       key={ii}
                       q={item.q}
                       a={item.a}
                       bullets={'bullets' in item ? item.bullets : undefined}
                       inlineLinks={'inlineLinks' in item ? item.inlineLinks : undefined}
                       link={'link' in item ? item.link : undefined}
-                      isOpen={openItem === `${si}-${ii}`}
-                      onToggle={() => toggle(`${si}-${ii}`)}
                     />
                   ))}
                 </motion.div>
