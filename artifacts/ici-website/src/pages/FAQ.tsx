@@ -18,15 +18,15 @@ const STAGGER = {
 
 const FAQS = [
   {
-    category: "About Ombuds Programs",
+    category: "About Ombuds Conflict Insight Services",
     items: [
       {
         q: "What is an organizational ombuds?",
-        a: "An organizational ombuds is a confidential, impartial, and independent resource that helps members of an organization address work-related concerns informally. Unlike formal HR processes, an ombuds does not adjudicate complaints, keep formal records, or issue binding decisions. Instead, they help visitors explore options, navigate conflicts, and find pathways forward — without triggering a formal process the visitor may not want."
+        a: "An organizational ombuds is a confidential, impartial, and independent resource that helps members of an organization address concerns informally, and helps organizations learn more about themselves. Unlike formal HR processes, an ombuds does not adjudicate complaints, keep formal records, determine policy, or take other action on behalf of the organization. Instead, they help visitors explore options, navigate conflicts, and find pathways forward — without triggering a formal process the visitor may not want."
       },
       {
         q: "What are the four standards of ombuds practice?",
-        a: "The International Ombuds Association (IOA) defines four core standards: Confidentiality — the ombuds holds all communications in strict confidence and does not reveal identifying information without consent; Independence — the ombuds operates separately from other organizational entities and reports to the highest level of the organization; Impartiality — the ombuds advocates for fair processes, not for any individual or outcome; and Informality — the ombuds does not participate in any formal adjudicative or administrative procedures."
+        a: "The International Ombuds Association (IOA) defines four core standards: Confidentiality — the ombuds holds all communications in strict confidence and does not reveal identifying information without consent; Independence — the ombuds operates separately from other organizational entities and reports to the highest level of the organization for administrative support and institutional insight; Impartiality — an ombuds advocates for fair processes, not for individuals or outcomes; and Informality — an ombuds does not participate in any formal adjudicative or administrative procedures, or determine policy, although ombuds can identify areas where new and updated policies and procedures can improve organizational health."
       },
       {
         q: "How is an ombuds different from HR, Legal, or an EEO office?",
@@ -43,19 +43,27 @@ const FAQS = [
     items: [
       {
         q: "What does ICI actually do?",
-        a: "ICI helps organizations design, launch, evaluate, and modernize ombuds programs and informal conflict management systems. Engagements range from building a program from scratch — including charter drafting, intake design, and governance frameworks — to evaluating an existing program, training leaders on how to interact with an ombuds function, and producing strategic health reports that surface organizational trends for leadership without compromising visitor confidentiality."
+        a: "ICI helps organizations assess, design, launch, evaluate, and modernize ombuds programs and informal conflict management systems. Engagements range from building a program from scratch — including charter drafting, intake design, and governance frameworks — to evaluating an existing program, training leaders on how to interact with an ombuds function, and producing strategic health reports that surface organizational trends for leadership without compromising visitor confidentiality."
       },
       {
         q: "We already have an ombuds. Can ICI still help?",
-        a: "Yes. Many ICI engagements involve existing programs. Common entry points include charter review and governance modernization, program benchmarking against IOA standards, intake system redesign, confidential reporting framework improvements, or leadership briefings on how to use the ombuds function strategically. ICI can work alongside an existing ombuds or engage directly with program leadership."
+        a: "Yes. Many ICI engagements involve existing programs. Common entry points include charter review and governance modernization, program benchmarking against best practices and guidance on meeting International Ombuds Association Program Certification standards, intake system redesign, confidential reporting framework improvements, or leadership briefings on how to use the ombuds function strategically. ICI can work alongside an existing ombuds or engage directly with program leadership."
       },
       {
         q: "Does ICI serve as an ombuds practitioner for organizations?",
-        a: "ICI's primary work is advisory — program design, evaluation, and strategic architecture. For organizations that need interim or part-time ombuds coverage while building or transitioning a program, ICI can discuss options on a case-by-case basis during the initial consultation."
+        a: "ICI's primary work is advisory — program design, evaluation, and strategic architecture. For organizations that need interim or part-time ombuds coverage while building or transitioning a program, ICI can discuss options on a case-by-case basis during the initial consultation. In select engagements, ICI may provide 'demo' (confidential) services to organizational members, subject to specific constraints and scope."
       },
       {
         q: "What types of organizations does ICI work with?",
-        a: "ICI advises colleges and universities, government agencies, mission-driven nonprofits, professional associations, high-stakes event hosts, and executive search and legal advisory partners. If your organization manages complex institutional relationships and recurring conflict patterns, ICI can likely add value."
+        a: "ICI advises a wide range of complex, mission-driven organizations, including businesses, law firms, medical institutions, school districts, colleges and universities, government agencies, nonprofits, professional associations, high-stakes event hosts, and executive search and legal advisory partners. Our methodologies are adaptable; if your organization manages complex institutional relationships, power dynamics, or recurring conflict patterns, our approach is likely a strong fit."
+      },
+      {
+        q: "How is engagement pricing structured?",
+        a: "We tailor engagements to the specific scope, complexity, and needs of your organization. During our initial discovery conversation, we will define the objectives and deliverables, after which we provide a clear proposal. We offer both project-based (fixed-fee) structures for discrete initiatives and retainer models for ongoing strategic advisory."
+      },
+      {
+        q: "Do you work on-site or remotely?",
+        a: "We support organizations globally. While many strategic advisory, design, and assessment tasks are highly efficient when handled remotely, we often travel on-site for stakeholder interviews, discovery sessions, or leadership workshops when doing so adds significant strategic value to the program."
       },
       {
         q: "How long does a typical engagement take?",
@@ -75,6 +83,10 @@ const FAQS = [
         a: "No. Resources available on this site are provided for educational and informational purposes only. Downloading materials does not establish a privileged consultant-client relationship, initiate an ombuds engagement, or constitute formal legal or compliance advice."
       },
       {
+        q: "How do you ensure confidentiality during an engagement?",
+        a: "Confidentiality is the cornerstone of our practice. We adhere to the highest ethical standards of the ombuds profession. When we work with your organization, we establish clear protocols for data handling, information sharing, and record-keeping that prioritize the privacy and safety of those we serve, consistent with applicable laws and your organizational policy."
+      },
+      {
         q: "Is ICI affiliated with the International Ombuds Association (IOA)?",
         a: "ICI's work is grounded in IOA standards of practice and aligned with its ethical framework. However, ICI is an independent advisory practice and is not an official arm or affiliate of the IOA. Clients should always verify that any ombuds program they build or operate is fully compliant with current IOA standards and applicable institutional policies."
       }
@@ -84,12 +96,12 @@ const FAQS = [
     category: "Getting Started",
     items: [
       {
-        q: "How do we begin working with ICI?",
-        a: "The best first step is a confidential discovery conversation. You can schedule one directly through the Calendly link on this site or submit an inquiry through the Contact page. There is no obligation — just a focused exchange about where your organization is and what better might look like."
-      },
-      {
         q: "What should we prepare before the initial conversation?",
         a: "Nothing formal is required. It helps to have a general sense of your organization's size, the conflict challenge or opportunity you are facing, and any constraints (timeline, budget, existing HR or legal structures) that are relevant. ICI will guide the conversation from there."
+      },
+      {
+        q: "How do we begin working with ICI?",
+        a: "The best first step is a confidential discovery conversation. You can schedule one directly through the Calendly link on this site or submit an inquiry through the Contact page. There is no obligation — just a focused exchange about where your organization is and what better might look like."
       }
     ]
   }
