@@ -105,7 +105,7 @@ export default function Home() {
             className="max-w-4xl"
           >
             <motion.h1 variants={FADE_UP} className="text-5xl md:text-7xl font-serif font-bold leading-tight tracking-tight mb-6">
-              We turn organizational friction into usable institutional insight.
+              We turn organizational friction into actionable insight.
             </motion.h1>
             <motion.p variants={FADE_UP} className="text-xl md:text-2xl text-[#C5CCE0] font-light mb-8 max-w-3xl">
               Systems Architecture, Ombuds Program Design, and Strategic Organizational Health Advisory.
