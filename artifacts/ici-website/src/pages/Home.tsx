@@ -111,7 +111,7 @@ export default function Home() {
               Systems Architecture, Ombuds Program Design, and Strategic Organizational Health Advisory.
             </motion.p>
             <motion.p variants={FADE_UP} className="text-base md:text-lg text-white/60 max-w-2xl mb-12">
-              We help complex institutions build, evaluate, and modernize informal conflict management systems. Our frameworks identify strategic opportunities for organizational health improvement and mitigate knee-jerk, ratcheted formal conflict escalation.
+              We help complex institutions build, evaluate, and modernize their conflict management systems. Our frameworks identify strategic opportunities for organizational health, demystify compliance pathways, and provide proactive support to stakeholders who might otherwise see formal escalation as their only option.
             </motion.p>
             <motion.div variants={FADE_UP} className="flex flex-col sm:flex-row gap-4">
               <Button asChild size="lg" className="bg-[#A60F2B] hover:bg-[#8B0C23] text-white rounded-none h-14 px-8 text-base">
