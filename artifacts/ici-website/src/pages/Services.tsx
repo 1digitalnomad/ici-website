@@ -1,3 +1,4 @@
+import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -13,30 +14,30 @@ const STAGGER = {
   visible: { transition: { staggerChildren: 0.1 } }
 };
 
-const SERVICES = [
+const SERVICES: { title: string; content: React.ReactNode }[] = [
   {
     title: "Ombuds Program Development",
-    description: "Feasibility assessments, programmatic charter drafting, operational blueprints, and live pilot execution. ICI architects ombuds programs from charter to launch—designing governance structures, drafting terms of reference aligned to IOA Standards of Practice, and executing live visitor coaching pilots that build institutional trust before formal rollout."
+    content: <>Feasibility assessments, programmatic charter drafting, operational blueprints, and live pilot execution. ICI architects ombuds programs from charter to launch—designing governance structures, drafting terms of reference aligned to IOA Standards of Practice, and executing live visitor coaching pilots that build institutional trust before formal rollout. <strong>Where institutional confidentiality perimeters permit, we execute calibrated demo coaching tracks that let leadership and constituents experience informal options-mapping firsthand during the development window. We specialize in rapid-deployment frameworks for professional associations, large-scale events, and complex multi-partner practices.</strong></>
   },
   {
     title: "Conflict Systems Assessment",
-    description: "Qualitative diagnostics, trust-gap evaluations, and escalation-avoidance options memos. Through structured confidential inquiry, ICI diagnoses where informal resolution infrastructure is missing, overwhelmed, or misaligned—delivering tactical recommendations that reduce unnecessary escalation to formal grievance channels."
+    content: <>Qualitative diagnostics, trust-gap evaluations, and escalation-avoidance options memos. Through structured confidential inquiry, ICI diagnoses where informal resolution infrastructure is missing, overwhelmed, or misaligned—delivering tactical recommendations that reduce unnecessary escalation to formal grievance channels. <strong>We routinely integrate our qualitative diagnostic methodologies into broader law firm client-defense, restructuring, or professional practice evaluations, delivering insights cleanly insulated within a firm's privilege workflows.</strong></>
   },
   {
     title: "Search & Selection Support",
-    description: "Strategic role mapping, core competency frameworks, and onboarding plans for successor ombuds talent. ICI supports institutional search committees with position architecture, competency alignment, and structured onboarding frameworks that ensure new ombuds practitioners are positioned for credibility and effectiveness from day one."
+    content: <>Strategic role mapping, core competency frameworks, and onboarding plans for successor ombuds talent. ICI supports institutional search committees with position architecture, competency alignment, and structured onboarding frameworks that ensure new ombuds practitioners are positioned for credibility and effectiveness from day one.</>
   },
   {
     title: "Leadership Advisory Support",
-    description: "High-level pattern interpretation, climate briefings, and tactical messaging guidance for senior leadership. ICI translates aggregated, de-identified conflict intelligence into macro organizational health insights—equipping executives and governance bodies with the pattern analysis needed for proactive, trust-preserving decision-making."
+    content: <>High-level pattern interpretation, climate briefings, and tactical messaging guidance for senior leadership. ICI translates aggregated, de-identified conflict intelligence into organizational health insights—equipping C-suite executives, executive boards, <strong>agency heads, and managing partners</strong> with the pattern analysis needed for proactive decision-making.</>
   },
   {
     title: "Training & Systemic Dialogue",
-    description: "Conflict competence toolkits, custom scenario-based vignettes, and culture repair blueprints. From facilitated workshops to bespoke simulation scenarios, ICI builds institutional conflict competence at scale—training leadership, staff, and governance bodies to navigate friction earlier, more constructively, and with lasting structural effect."
+    content: <>Conflict competence toolkits, custom scenario-based vignettes, and culture repair blueprints. From facilitated workshops to bespoke simulation scenarios, ICI builds institutional conflict competence at scale—training leadership, staff, and governance bodies to navigate friction earlier, more constructively, and with lasting structural effect.</>
   },
   {
     title: "Interim & Fractional Support",
-    description: "Part-time ombuds-informed systems coaching, implementation monitoring, and programmatic gap management. For institutions in transition or building toward a permanent ombuds function, ICI provides fractional systems coaching, program monitoring, and gap management to keep informal conflict infrastructure operational and credible."
+    content: <>Part-time ombuds-informed systems coaching, implementation monitoring, and programmatic gap management. For institutions in transition or building toward a permanent ombuds function, ICI provides fractional systems coaching, program monitoring, and gap management to keep informal conflict infrastructure operational and credible. <strong>For complex entities—including faith-based institutions and high-stress professional practices—building toward permanent conflict capacity, our fractional oversight ensures support pathways remain active and credible.</strong></>
   }
 ];
 
@@ -124,7 +125,7 @@ export default function Services() {
                 <div className="pt-8 pl-8 pr-4">
                   <h2 className="text-2xl font-serif text-[#043F8C] mb-4">{service.title}</h2>
                   <p className="text-[#4A6090] leading-relaxed">
-                    {service.description}
+                    {service.content}
                   </p>
                 </div>
                 <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-[#C5CCE0] group-hover:border-[#A60F2B] transition-colors duration-300"></div>
