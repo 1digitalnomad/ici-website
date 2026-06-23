@@ -191,39 +191,27 @@ export default function Home() {
             <div className="w-16 h-1 bg-[#A60F2B]"></div>
           </motion.div>
 
-          {(() => {
-            const sectors = [
-              { title: "Colleges & Universities", desc: "Faculty governance friction, decentralized authority alignment, and formal grievance mitigation." },
-              { title: "Government Agencies", desc: "Trust-sensitive informal structures mapped to complex administrative constraints." },
-              { title: "Mission-Driven & NGOs", desc: "Preserving stakeholder alignment and implementing low-overhead conflict resources." },
-              { title: "High-Stakes Event Hosts", desc: "Rapid-deployment, temporary conflict architecture for discrete time windows." },
-              { title: "Advisory & Search Partners", desc: "Niche technical consulting to enhance executive placements and legal risk strategies." }
-            ];
-            const Card = ({ sector, i }: { sector: typeof sectors[0]; i: number }) => (
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={STAGGER}
+            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          >
+            {[
+              { title: "Colleges & Universities", desc: "Navigating decentralized authority, shared governance impasses, faculty-staff trust deficits, and formal grievance over-reliance." },
+              { title: "Government Agencies", desc: "Structuring highly secure, trust-sensitive informal conflict spaces mapped to complex statutory transparency and accountability mandates." },
+              { title: "Legal Offices & Professional Practices", desc: "Internal staff alignment, supervisory de-escalation, and partner-level dynamics across in-house legal departments, public legal offices, law firms, and medical/accounting professional practices." },
+              { title: "Professional & Member Associations", desc: "Designing rapid-deployment informal support structures for member-serving associations and state societies managing code-of-conduct inquiries or peer-to-peer professional tension." },
+              { title: "Mission-Driven & Faith-Based Entities", desc: "Implementing lean, low-overhead conflict resources that navigate deep ideological friction and canonical boundaries while providing safe, highly insulated support for dedicated personnel." },
+              { title: "High-Stakes Event Hosts", desc: "Rapid-deployment, short-duration informal dispute architecture for industry transitions, corporate restructurings, and major industry conferences." },
+            ].map((sector, i) => (
               <motion.div key={i} variants={FADE_UP} className="bg-[#EEF2FA] p-8 border-t-4 border-[#A60F2B] hover:-translate-y-1 transition-transform duration-300">
                 <h3 className="text-xl font-serif text-[#043F8C] mb-3">{sector.title}</h3>
                 <p className="text-[#4A6090] leading-relaxed">{sector.desc}</p>
               </motion.div>
-            );
-            return (
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-                variants={STAGGER}
-                className="space-y-8"
-              >
-                {/* Top row — 3 cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {sectors.slice(0, 3).map((sector, i) => <Card key={i} sector={sector} i={i} />)}
-                </div>
-                {/* Bottom row — 2 cards centred */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:w-2/3 mx-auto">
-                  {sectors.slice(3).map((sector, i) => <Card key={i + 3} sector={sector} i={i + 3} />)}
-                </div>
-              </motion.div>
-            );
-          })()}
+            ))}
+          </motion.div>
         </div>
       </section>
 
