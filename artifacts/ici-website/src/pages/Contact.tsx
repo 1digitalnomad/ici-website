@@ -15,7 +15,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -34,9 +33,9 @@ const FADE_UP = {
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
   organization: z.string().min(2, "Organization / Institution is required"),
-  email: z.string().email("A valid professional email address is required"),
-  serviceType: z.string().min(1, "Please select how ICI can help you"),
-  description: z.string().min(10, "Please provide a brief description"),
+  professionalTitle: z.string().min(2, "Professional title is required"),
+  sector: z.string().min(1, "Please select a sector"),
+  serviceTrack: z.string().min(1, "Please select a service track"),
 });
 
 export default function Contact() {
@@ -47,9 +46,9 @@ export default function Contact() {
     defaultValues: {
       name: "",
       organization: "",
-      email: "",
-      serviceType: "",
-      description: "",
+      professionalTitle: "",
+      sector: "",
+      serviceTrack: "",
     },
   });
 
@@ -163,7 +162,7 @@ export default function Contact() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Name</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Full Name</FormLabel>
                           <FormControl>
                             <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-name" {...field} />
                           </FormControl>
@@ -188,12 +187,12 @@ export default function Contact() {
 
                     <FormField
                       control={form.control}
-                      name="email"
+                      name="professionalTitle"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Professional Email Address</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Professional Title</FormLabel>
                           <FormControl>
-                            <Input type="email" placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-email" {...field} />
+                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-professional-title" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -202,24 +201,24 @@ export default function Contact() {
 
                     <FormField
                       control={form.control}
-                      name="serviceType"
+                      name="sector"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">How can I help you?</FormLabel>
+                          <FormLabel className="text-[#043F8C] font-medium">Sector</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
-                              <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-service-type">
-                                <SelectValue placeholder="Select an option" />
+                              <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-sector">
+                                <SelectValue placeholder="Select your sector" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent className="rounded-none border-[#C5CCE0]">
-                              <SelectItem value="Launching a New Ombuds Program">Launching a New Ombuds Program</SelectItem>
-                              <SelectItem value="Realigning / Assessing an Existing Conflict System">Realigning / Assessing an Existing Conflict System</SelectItem>
-                              <SelectItem value="Leadership Transition & Strategic Alignment Support">Leadership Transition & Strategic Alignment Support</SelectItem>
-                              <SelectItem value="Charter / Terms of Use Development">Charter / Terms of Use Development</SelectItem>
-                              <SelectItem value="Training & Conflict Competence Workshops">Training & Conflict Competence Workshops</SelectItem>
-                              <SelectItem value="Consultant Partnership / Collaboration Inquiry">Consultant Partnership / Collaboration Inquiry</SelectItem>
-                              <SelectItem value="Other / General Inquiry">Other / General Inquiry</SelectItem>
+                              <SelectItem value="Colleges & Universities">Colleges & Universities</SelectItem>
+                              <SelectItem value="Government Agencies">Government Agencies</SelectItem>
+                              <SelectItem value="Legal Offices & Professional Practices">Legal Offices & Professional Practices</SelectItem>
+                              <SelectItem value="Professional & Member Associations">Professional & Member Associations</SelectItem>
+                              <SelectItem value="Mission-Driven & Faith-Based Entities">Mission-Driven & Faith-Based Entities</SelectItem>
+                              <SelectItem value="High-Stakes Event Hosts">High-Stakes Event Hosts</SelectItem>
+                              <SelectItem value="Other">Other</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -229,28 +228,32 @@ export default function Contact() {
 
                     <FormField
                       control={form.control}
-                      name="description"
+                      name="serviceTrack"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Brief description of your goals or current challenges</FormLabel>
-                          <FormControl>
-                            <Textarea
-                              placeholder="Please do not include any confidential information."
-                              className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C] min-h-[120px] resize-none"
-                              data-testid="textarea-description"
-                              {...field}
-                            />
-                          </FormControl>
+                          <FormLabel className="text-[#043F8C] font-medium">Service Track Sought</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-service-track">
+                                <SelectValue placeholder="Select a service track" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="rounded-none border-[#C5CCE0]">
+                              <SelectItem value="Systems Design">Systems Design</SelectItem>
+                              <SelectItem value="Audit">Audit</SelectItem>
+                              <SelectItem value="Retainer">Retainer</SelectItem>
+                            </SelectContent>
+                          </Select>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                   </div>
 
-                  <div className="border-2 border-[#A60F2B] bg-[#EEF2FA] p-4 flex items-start gap-4">
+                  <div className="border-2 border-[#A60F2B] bg-[#A60F2B]/5 p-4 flex items-start gap-4">
                     <AlertCircle className="w-6 h-6 text-[#A60F2B] shrink-0 mt-0.5" />
-                    <p className="text-sm font-bold text-[#043F8C]" data-testid="text-warning-notice">
-                      Notice: This is a commercial procurement channel. Do not include personally identifiable employee names, active legal complaints, or specific open grievance details within this intake portal.
+                    <p className="text-sm font-bold text-[#A60F2B]" data-testid="text-warning-notice">
+                      Notice to Prospective Clients: This portal is a commercial procurement channel. Do not submit personally identifiable employee names, active legal claims, open grievance details, or emergency safety information through this form.
                     </p>
                   </div>
 
