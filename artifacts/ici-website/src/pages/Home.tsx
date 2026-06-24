@@ -207,7 +207,7 @@ export default function Home() {
               { title: "High-Stakes Event Hosts", desc: "Rapid-deployment, short-duration informal dispute architecture for industry transitions, corporate restructurings, and major industry conferences." },
             ].map((sector, i) => (
               <motion.div key={i} variants={FADE_UP} className="bg-[#EEF2FA] p-8 border-t-4 border-[#A60F2B] hover:-translate-y-1 transition-transform duration-300">
-                <h3 className="text-xl font-serif text-[#043F8C] mb-3">{sector.title}</h3>
+                <h3 className="text-xl font-serif font-bold text-[#043F8C] mb-3">{sector.title}</h3>
                 <p className="text-[#4A6090] leading-relaxed">{sector.desc}</p>
               </motion.div>
             ))}
