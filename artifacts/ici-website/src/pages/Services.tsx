@@ -2,7 +2,6 @@ import React from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Building2, ScanSearch, UserCheck, BarChart3, GraduationCap, Clock } from "lucide-react";
 import heroPhoto from "@assets/linkedin-sales-solutions-nISqmehpBQk-unsplash_1781673169749.jpg";
 
 const FADE_UP = {
@@ -127,7 +126,6 @@ export default function Services() {
           >
             {SERVICES.map((service, index) => {
               const isNavy = index % 2 === 0;
-              const Icon = service.icon;
               return (
                 <motion.article
                   key={index}
@@ -151,33 +149,19 @@ export default function Services() {
                       : "bg-[#043F8C] group-hover:bg-[#A60F2B]"
                   }`} />
 
-                  {/* Icon + number header strip */}
-                  <div className={`flex items-center justify-between px-8 pt-8 pb-6 ${
+                  {/* Title header strip */}
+                  <div className={`px-8 pt-8 pb-6 ${
                     isNavy ? "border-b border-white/10" : "border-b border-[#C5CCE0]"
                   }`}>
-                    <motion.div
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                      className={`w-14 h-14 flex items-center justify-center flex-shrink-0 ${
-                        isNavy ? "bg-[#A60F2B]" : "bg-[#043F8C]"
-                      }`}
-                    >
-                      <Icon className="w-7 h-7 text-white" strokeWidth={1.5} />
-                    </motion.div>
-                    <span className={`font-mono text-5xl font-black select-none leading-none ${
-                      isNavy ? "text-white/10" : "text-[#043F8C]/12"
-                    }`}>
-                      {service.num}
-                    </span>
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-1 px-8 py-7">
-                    <h2 className={`text-xl md:text-2xl font-serif font-bold mb-4 ${
+                    <h2 className={`text-xl md:text-2xl font-serif font-bold ${
                       isNavy ? "text-white" : "text-[#043F8C]"
                     }`}>
                       {service.title}
                     </h2>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 px-8 py-7">
                     <p className={`leading-relaxed text-sm md:text-base ${
                       isNavy ? "text-[#C5CCE0]" : "text-[#4A6090]"
                     } [&_strong]:font-bold ${
