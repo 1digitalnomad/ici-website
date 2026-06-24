@@ -1,5 +1,6 @@
 import React from "react";
 import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import heroPhoto from "@assets/linkedin-sales-solutions-nISqmehpBQk-unsplash_1781673169749.jpg";
@@ -161,6 +162,32 @@ export default function Services() {
                 </motion.article>
               );
             })}
+          </motion.div>
+        </div>
+      </section>
+      {/* CTA */}
+      <section className="py-20 bg-[#EEF2FA] border-t border-[#C5CCE0]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={STAGGER}
+          >
+            <motion.h2 variants={FADE_UP} className="text-3xl md:text-4xl font-serif font-bold tracking-tight text-[#043F8C] mb-4">
+              Ready to get started?
+            </motion.h2>
+            <motion.p variants={FADE_UP} className="text-[#4A6090] mb-8 leading-relaxed">
+              Every engagement begins with a confidential conversation. Reach out directly and we'll respond promptly.
+            </motion.p>
+            <motion.div variants={FADE_UP} className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" className="bg-[#A60F2B] hover:bg-[#8B0C23] text-white rounded-none h-14 px-8 text-base">
+                <a href="https://calendly.com/ici-consulting/ici-business-meeting" target="_blank" rel="noopener noreferrer">Schedule a Consultation</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-[#043F8C] text-[#043F8C] hover:bg-[#043F8C]/5 rounded-none h-14 px-8 text-base">
+                <a href="/contact">Send an Inquiry</a>
+              </Button>
+            </motion.div>
           </motion.div>
         </div>
       </section>
