@@ -123,7 +123,7 @@ export default function Services() {
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={STAGGER}
-            className="space-y-8"
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
           >
             {SERVICES.map((service, index) => {
               const isNavy = index % 2 === 0;
@@ -133,13 +133,13 @@ export default function Services() {
                   key={index}
                   variants={FADE_UP}
                   whileHover={{
-                    y: -4,
+                    y: -6,
                     boxShadow: isNavy
-                      ? "0 20px 48px rgba(4,63,140,0.22)"
-                      : "0 20px 48px rgba(4,63,140,0.10)"
+                      ? "0 24px 52px rgba(4,63,140,0.28)"
+                      : "0 24px 52px rgba(4,63,140,0.12)"
                   }}
                   transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                  className={`group relative overflow-hidden cursor-default ${
+                  className={`group relative overflow-hidden cursor-default flex flex-col ${
                     isNavy ? "bg-[#043F8C]" : "bg-[#EEF2FA]"
                   }`}
                   data-testid={`article-service-${index}`}
@@ -151,51 +151,40 @@ export default function Services() {
                       : "bg-[#043F8C] group-hover:bg-[#A60F2B]"
                   }`} />
 
-                  <div className={`flex flex-col md:flex-row ${!isNavy ? "md:flex-row-reverse" : ""} items-stretch`}>
-
-                    {/* Icon panel */}
-                    <div className={`flex-shrink-0 flex flex-col items-center justify-center px-10 py-10 md:py-12 md:w-56 relative overflow-hidden ${
-                      isNavy ? "bg-[#021D42]/40" : "bg-[#043F8C]/8"
+                  {/* Icon + number header strip */}
+                  <div className={`flex items-center justify-between px-8 pt-8 pb-6 ${
+                    isNavy ? "border-b border-white/10" : "border-b border-[#C5CCE0]"
+                  }`}>
+                    <motion.div
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                      className={`w-14 h-14 flex items-center justify-center flex-shrink-0 ${
+                        isNavy ? "bg-[#A60F2B]" : "bg-[#043F8C]"
+                      }`}
+                    >
+                      <Icon className="w-7 h-7 text-white" strokeWidth={1.5} />
+                    </motion.div>
+                    <span className={`font-mono text-5xl font-black select-none leading-none ${
+                      isNavy ? "text-white/10" : "text-[#043F8C]/12"
                     }`}>
-                      {/* Faded number backdrop */}
-                      <span className={`absolute font-mono font-black select-none leading-none pointer-events-none ${
-                        isNavy ? "text-white/5" : "text-[#043F8C]/8"
-                      }`} style={{ fontSize: "8rem", bottom: "-1rem", right: isNavy ? "-0.5rem" : "auto", left: !isNavy ? "-0.5rem" : "auto" }}>
-                        {service.num}
-                      </span>
-                      <motion.div
-                        whileHover={{ scale: 1.08 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                        className={`relative z-10 w-16 h-16 flex items-center justify-center mb-4 ${
-                          isNavy ? "bg-[#A60F2B]" : "bg-[#043F8C]"
-                        }`}
-                      >
-                        <Icon className="w-8 h-8 text-white" strokeWidth={1.5} />
-                      </motion.div>
-                      <span className={`relative z-10 font-mono text-sm font-bold tracking-widest ${
-                        isNavy ? "text-[#A60F2B]" : "text-[#A60F2B]"
-                      }`}>
-                        {service.num}
-                      </span>
-                    </div>
+                      {service.num}
+                    </span>
+                  </div>
 
-                    {/* Content panel */}
-                    <div className={`flex-1 px-8 md:px-12 py-10 md:py-12 flex flex-col justify-center ${
-                      isNavy ? "border-l border-white/10" : "border-l border-[#C5CCE0]"
-                    } ${!isNavy ? "md:border-l-0 md:border-r border-[#C5CCE0]" : ""}`}>
-                      <h2 className={`text-2xl md:text-3xl font-serif font-bold mb-5 ${
-                        isNavy ? "text-white" : "text-[#043F8C]"
-                      }`}>
-                        {service.title}
-                      </h2>
-                      <p className={`leading-relaxed text-base md:text-lg ${
-                        isNavy ? "text-[#C5CCE0]" : "text-[#4A6090]"
-                      } [&_strong]:font-bold ${
-                        isNavy ? "[&_strong]:text-white" : "[&_strong]:text-[#043F8C]"
-                      }`}>
-                        {service.content}
-                      </p>
-                    </div>
+                  {/* Content */}
+                  <div className="flex-1 px-8 py-7">
+                    <h2 className={`text-xl md:text-2xl font-serif font-bold mb-4 ${
+                      isNavy ? "text-white" : "text-[#043F8C]"
+                    }`}>
+                      {service.title}
+                    </h2>
+                    <p className={`leading-relaxed text-sm md:text-base ${
+                      isNavy ? "text-[#C5CCE0]" : "text-[#4A6090]"
+                    } [&_strong]:font-bold ${
+                      isNavy ? "[&_strong]:text-white" : "[&_strong]:text-[#043F8C]"
+                    }`}>
+                      {service.content}
+                    </p>
                   </div>
                 </motion.article>
               );
