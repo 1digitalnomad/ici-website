@@ -59,7 +59,7 @@ export default function Services() {
         style={{ background: 'linear-gradient(135deg, #0B52A8 0%, #043F8C 45%, #021D42 100%)' }}
       >
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-          <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover object-[center_70%] opacity-[0.30]" />
+          <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-[0.30]" />
           <div className="absolute inset-0 bg-[#021D42]/40" />
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
