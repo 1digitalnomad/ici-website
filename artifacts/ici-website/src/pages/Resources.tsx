@@ -177,7 +177,7 @@ export default function Resources() {
             className="bg-[#043F8C] p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
           >
             <div>
-              <p className="text-xs font-mono tracking-widest text-[#A60F2B] uppercase mb-2">Self-Assessment</p>
+              <p className="text-xs font-mono tracking-widest text-white/60 uppercase mb-2">Self-Assessment</p>
               <h3 className="text-2xl font-serif font-bold text-white mb-3">Institutional Conflict Readiness Survey</h3>
               <p className="text-[#C5CCE0] text-sm leading-relaxed max-w-2xl">
                 Not sure where your organization stands? Complete our brief survey to gauge your institution's current conflict infrastructure — and identify where informal resolution capacity may be missing or misaligned.
