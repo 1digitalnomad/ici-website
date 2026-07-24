@@ -136,7 +136,7 @@ export default function Resources() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={STAGGER}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8"
           >
             {RESOURCES.map((resource, index) => (
               <motion.div 
@@ -166,6 +166,33 @@ export default function Resources() {
                 </div>
               </motion.div>
             ))}
+          </motion.div>
+
+          {/* Survey card — full width */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={FADE_UP}
+            className="bg-[#043F8C] p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+          >
+            <div>
+              <p className="text-xs font-mono tracking-widest text-[#A60F2B] uppercase mb-2">Self-Assessment</p>
+              <h3 className="text-2xl font-serif font-bold text-white mb-3">Institutional Conflict Readiness Survey</h3>
+              <p className="text-[#C5CCE0] text-sm leading-relaxed max-w-2xl">
+                Not sure where your organization stands? Complete our brief survey to gauge your institution's current conflict infrastructure — and identify where informal resolution capacity may be missing or misaligned.
+              </p>
+            </div>
+            <div className="flex-shrink-0">
+              <a
+                href="https://tally.so/r/QKXXG7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center h-12 px-8 bg-[#A60F2B] hover:bg-[#8B0C23] text-white text-sm font-medium transition-colors duration-200 whitespace-nowrap"
+              >
+                Take the Survey
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>
