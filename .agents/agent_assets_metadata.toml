@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Y8dDTQwFBIHxj0SjsaaOk"
+uri = "file://.local/outputs/ICI-Pitch-Deck.pdf"
+type = "pdf"
+title = "ICI Pitch Deck.pdf"
+
+[[outputs]]
+id = "W8G52ieBpWsfLOXBB8Rpb"
+uri = "file://.local/outputs/ICI-Pitch-Deck.pptx"
+type = "slides"
+title = "ICI Pitch Deck.pptx"
