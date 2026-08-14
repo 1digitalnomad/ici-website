@@ -1,0 +1,21 @@
+# Netlify configuration — temporary static hosting for the ICI website.
+#
+# This monorepo (pnpm workspace) contains several artifacts. For hosting we
+# only build the marketing site at artifacts/ici-website and publish its
+# static output. PORT/BASE_PATH are no longer required by the vite configs,
+# so no extra environment variables are needed.
+
+[build]
+  command = "pnpm --filter @workspace/ici-website run build"
+  publish = "artifacts/ici-website/dist/public"
+
+[build.environment]
+  # Vite 7 requires a modern Node runtime.
+  NODE_VERSION = "22"
+
+# The site uses client-side routing (wouter). Serve index.html for any path
+# that isn't a real file so deep links / refreshes don't 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
