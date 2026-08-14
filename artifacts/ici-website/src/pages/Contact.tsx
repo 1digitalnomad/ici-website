@@ -1,28 +1,8 @@
 import { Layout } from "@/components/layout/Layout";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { Calendar, Linkedin, ExternalLink } from "lucide-react";
 import heroPhoto from "@assets/charles-forerunner-3fPXt37X6UQ-unsplash_1781673269758.jpg";
 
 const FADE_UP = {
@@ -30,40 +10,42 @@ const FADE_UP = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
 };
 
-const formSchema = z.object({
-  name: z.string().min(2, "Name is required"),
-  organization: z.string().min(2, "Organization / Institution is required"),
-  professionalTitle: z.string().min(2, "Professional title is required"),
-  sector: z.string().min(1, "Please select a sector"),
-  serviceTrack: z.string().min(1, "Please select a service track"),
-});
+const STAGGER = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.15 } }
+};
+
+const CHANNELS = [
+  {
+    icon: Calendar,
+    label: "Schedule a Consultation",
+    description:
+      "Book a focused, confidential discovery call directly with ICI's principal advisor. Select a time that works for your schedule — no intermediaries.",
+    cta: "Open Calendly",
+    href: "https://calendly.com/YOUR_CALENDLY_LINK", // TODO: replace with real Calendly URL
+    accent: "#043F8C",
+    accentHover: "#033478",
+  },
+  {
+    icon: Linkedin,
+    label: "Connect on LinkedIn",
+    description:
+      "View Mark Patterson's professional profile and send a direct message through LinkedIn. Preferred for initial professional introductions.",
+    cta: "View LinkedIn Profile",
+    href: "https://www.linkedin.com/in/YOUR_LINKEDIN_HANDLE", // TODO: replace with real LinkedIn URL
+    accent: "#0A66C2",
+    accentHover: "#084F99",
+  },
+];
 
 export default function Contact() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      organization: "",
-      professionalTitle: "",
-      sector: "",
-      serviceTrack: "",
-    },
-  });
-
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // No backend per requirements, just show success state
-    setIsSubmitted(true);
-  }
-
   return (
     <Layout>
       <Helmet>
         <title>Contact ICI | Strategic Consultation & Procurement Intake</title>
-        <meta name="description" content="Submit a strategic consultation inquiry to Institutional Conflict Intelligence. B2B procurement channel for ombuds and conflict advisory services." />
+        <meta name="description" content="Schedule a confidential consultation or connect with ICI's principal advisor on LinkedIn. Institutional Conflict Intelligence — ombuds and conflict advisory services." />
         <meta property="og:title" content="Contact ICI | Strategic Consultation & Procurement Intake" />
-        <meta property="og:description" content="Submit a strategic consultation inquiry to Institutional Conflict Intelligence. B2B procurement channel for ombuds and conflict advisory services." />
+        <meta property="og:description" content="Schedule a confidential consultation or connect with ICI's principal advisor on LinkedIn." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://ici.com/contact" />
       </Helmet>
@@ -74,9 +56,7 @@ export default function Contact() {
         style={{ background: 'linear-gradient(135deg, #0B52A8 0%, #043F8C 45%, #021D42 100%)' }}
       >
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-          {/* Photo background — layer 1 */}
           <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover opacity-[0.30]" />
-          {/* Navy dampening overlay — layer 2 */}
           <div className="absolute inset-0 bg-[#021D42]/40" />
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -111,159 +91,73 @@ export default function Contact() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" animate="visible" variants={FADE_UP} className="max-w-3xl">
-            <h1 className="text-4xl md:text-6xl font-serif font-bold tracking-tight mb-6">Strategic Consultation Intake</h1>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold tracking-tight mb-6">Get in Touch</h1>
             <p className="text-xl text-[#C5CCE0] font-light">
-              Initiate a confidential discussion regarding institutional systems design.
+              Initiate a confidential discussion regarding institutional systems design. Choose the channel that works best for you.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Form Section */}
+      {/* Channel Cards */}
       <section className="py-24 bg-[#EEF2FA]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
-            initial="hidden" 
-            animate="visible" 
-            variants={FADE_UP}
-            className="bg-white p-8 md:p-12 border border-[#C5CCE0] shadow-sm"
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={STAGGER}
+            className="grid grid-cols-1 md:grid-cols-2 gap-8"
           >
-            {isSubmitted ? (
-              <div className="text-center py-12" data-testid="container-success-message">
-                <CheckCircle2 className="w-16 h-16 text-[#043F8C] mx-auto mb-6" />
-                <h2 className="text-2xl font-serif text-[#043F8C] mb-4">Your inquiry has been received.</h2>
-                <p className="text-[#4A6090] text-lg">
-                  ICI will review your submission and follow up through appropriate channels. Thank you.
-                </p>
-                <Button 
-                  onClick={() => setIsSubmitted(false)} 
-                  variant="outline" 
-                  className="mt-8 rounded-none border-[#043F8C] text-[#043F8C]"
-                  data-testid="button-reset-form"
-                >
-                  Submit Another Inquiry
-                </Button>
-              </div>
-            ) : (
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8" data-testid="form-contact">
+            {CHANNELS.map(({ icon: Icon, label, description, cta, href, accent, accentHover }) => (
+              <motion.div
+                key={label}
+                variants={FADE_UP}
+                className="bg-white border border-[#C5CCE0] shadow-sm flex flex-col"
+              >
+                {/* Accent top bar */}
+                <div className="h-1 w-full" style={{ background: accent }} />
 
-                  {/* Intro copy */}
-                  <div className="border-l-4 border-[#043F8C] pl-5">
-                    <h2 className="text-xl font-serif font-bold text-[#043F8C] mb-2">Start the conversation.</h2>
-                    <p className="text-[#4A6090] text-sm leading-relaxed">
-                      This intake form routes your inquiry directly to ICI's principal advisor. Completing it takes under two minutes and gives us the context we need to respond meaningfully — rather than with a generic reply. There is no obligation. If your situation fits our scope, we will propose a focused, confidential consultation at no initial cost.
-                    </p>
+                <div className="p-8 md:p-10 flex flex-col flex-1 gap-6">
+                  {/* Icon + label */}
+                  <div className="flex items-center gap-4">
+                    <div
+                      className="w-12 h-12 flex items-center justify-center shrink-0"
+                      style={{ background: `${accent}15` }}
+                    >
+                      <Icon className="w-6 h-6" style={{ color: accent }} />
+                    </div>
+                    <h2 className="text-lg font-serif font-bold text-[#1A1A1E]">{label}</h2>
                   </div>
 
-                  <div className="space-y-6">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Full Name</FormLabel>
-                          <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-name" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                  {/* Description */}
+                  <p className="text-[#4A6090] leading-relaxed text-sm flex-1">{description}</p>
 
-                    <FormField
-                      control={form.control}
-                      name="organization"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Organization / Institution</FormLabel>
-                          <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-organization" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="professionalTitle"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Professional Title</FormLabel>
-                          <FormControl>
-                            <Input placeholder="" className="rounded-none border-[#C5CCE0] focus-visible:ring-[#043F8C]" data-testid="input-professional-title" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="sector"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Sector</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-sector">
-                                <SelectValue placeholder="Select your sector" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent className="rounded-none border-[#C5CCE0]">
-                              <SelectItem value="Colleges & Universities">Colleges & Universities</SelectItem>
-                              <SelectItem value="Government Agencies">Government Agencies</SelectItem>
-                              <SelectItem value="Legal Offices & Professional Practices">Legal Offices & Professional Practices</SelectItem>
-                              <SelectItem value="Professional & Member Associations">Professional & Member Associations</SelectItem>
-                              <SelectItem value="Mission-Driven & Faith-Based Entities">Mission-Driven & Faith-Based Entities</SelectItem>
-                              <SelectItem value="High-Stakes Event Hosts">High-Stakes Event Hosts</SelectItem>
-                              <SelectItem value="Other">Other</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="serviceTrack"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[#043F8C] font-medium">Service Track Sought</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="rounded-none border-[#C5CCE0] focus:ring-[#043F8C]" data-testid="select-service-track">
-                                <SelectValue placeholder="Select a service track" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent className="rounded-none border-[#C5CCE0]">
-                              <SelectItem value="Systems Design">Systems Design</SelectItem>
-                              <SelectItem value="Audit">Audit</SelectItem>
-                              <SelectItem value="Retainer">Retainer</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="border-2 border-[#A60F2B] bg-[#A60F2B]/5 p-4 flex items-start gap-4">
-                    <AlertCircle className="w-6 h-6 text-[#A60F2B] shrink-0 mt-0.5" />
-                    <p className="text-sm font-bold text-[#A60F2B]" data-testid="text-warning-notice">
-                      Notice to Prospective Clients: This portal is a commercial procurement channel. Do not submit personally identifiable employee names, active legal claims, open grievance details, or emergency safety information through this form.
-                    </p>
-                  </div>
-
-                  <Button type="submit" className="w-full h-14 text-base rounded-none bg-[#043F8C] hover:bg-[#033478] text-white" data-testid="button-submit-inquiry">
-                    Submit Inquiry
-                  </Button>
-                </form>
-              </Form>
-            )}
+                  {/* CTA button */}
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    <Button
+                      className="w-full h-12 rounded-none text-white flex items-center gap-2 group"
+                      style={{ background: accent }}
+                      onMouseEnter={e => (e.currentTarget.style.background = accentHover)}
+                      onMouseLeave={e => (e.currentTarget.style.background = accent)}
+                    >
+                      {cta}
+                      <ExternalLink className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
+                    </Button>
+                  </a>
+                </div>
+              </motion.div>
+            ))}
           </motion.div>
+
+          {/* Disclaimer */}
+          <motion.p
+            initial="hidden"
+            animate="visible"
+            variants={FADE_UP}
+            className="mt-12 text-xs text-[#6B717A] text-center leading-relaxed max-w-2xl mx-auto"
+          >
+            <strong className="text-[#A60F2B]">Notice:</strong> These channels are commercial procurement pathways. Do not submit personally identifiable employee names, active legal claims, open grievance details, or emergency safety information through any channel listed here.
+          </motion.p>
         </div>
       </section>
     </Layout>
